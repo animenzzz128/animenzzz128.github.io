@@ -54,6 +54,9 @@ These are shapes. The `h` text itself is still a claim (§2).
 - Put the number where the adjective was. When the source has a figure, it replaces "significantly", "much faster", "most" or "nearly all"; don't lead with the adjective and add the number after. With no number, drop the comparative and say what changed. Write changes as from → to ("from 20 to 8 of 249"), never "N times fewer".
 - Name the artifact behind each claim (the eval table, the failing test, the acceptance checklist, the PR template) so an interviewer can ask to see it. Never mention an artifact the source doesn't show.
 - Separate what happened, what someone else said, and what I infer.
+- Attribution follows the record. When a log or issue records a choice without saying who made it, write what the record shows ("the agent compared the two options the acceptance criteria named and chose X; I approved it at merge"). Don't upgrade that to "I decided", and don't shrink the role the record does show into a closing disclaimer. State the split of work once, near the top, in active voice.
+- A gap someone named is not something I did. "They saw no cross-team leadership on the page" never becomes "my cross-team work did not show".
+- Check the order of events and who said what against the source's timestamps. A transcript often shows the person asked about bullets first and mentioned titles later, or meant one internship, not "one experience after another".
 - Hedge once, by naming the missing evidence: "I have only tried this on solo projects", "one run, not repeated". State verified results flatly. Cut "in some cases", "to some extent", "arguably" and stacked hedges. When confidence must be graded, use one fixed scale (certain, likely, possible, unlikely). Write advice as what I do now and where it held, not as a universal "you should".
 - Say failures plainly: "it broke", "the target was missed", not "challenges came up".
 - Never change a claim's strength in drafting, translating or editing. Keep negation, scope, conditions, attribution and certainty: "supported" stays "supported", a plan never becomes done, a guess or a unit conversion never becomes fact. Flag a missing source to Jacky outside the text instead of filling the gap.
@@ -64,7 +67,7 @@ These are shapes. The `h` text itself is still a claim (§2).
 For coffee chats, interviews, teammates and classes:
 
 - No names, initials, companies, schools, teams, titles specific enough to identify someone, cities, meeting dates, or numbers they shared (salaries, funding, headcount).
-- Describe people by role class only: "a PM at a large consumer app", "a founder who had raised several rounds", "an AI PM who works with researchers".
+- Describe people by role class only: "a PM", "an AI PM", "a founder", "a strategy analyst". Leave out employer type, team focus and funding history too; combined with Jacky's school on the site, they can identify a classmate or an alum.
 - Merge several conversations into one note when a single one would be recognizable, and say so ("from several conversations this autumn"). Keep the transferable idea, not their personal story.
 - Leave out Jacky's employers and course codes unless the note needs them; prefer "my e-commerce strategy internship", "a class team project".
 - Never include anything that sounds like a promise, a referral or feedback on a specific application.
@@ -107,8 +110,11 @@ Every block is `{ en, zh }` with the same facts, numbers and hedges. Write the C
 3. List every term it could not define.
 4. Name any person, company, school or date it could identify, other than Jacky and his own projects.
 5. List what a hiring manager would still ask.
+6. Quote sentences that undersell or oversell Jacky, and say which.
 
-Revise and retest if (1) or (2) doesn't match the summary, or if (3) or (4) is not empty. Use (5) to find hidden prerequisites, the most common failure, and add the missing point or qualification.
+Revise and retest if (1) or (2) doesn't match the summary, or if (3) or (4) is not empty. Use (5) to find hidden prerequisites, the most common failure, and add the missing point or qualification. Use (6) to balance the note: a stack of caveats reads as a weak candidate, and a claim without its scope reads as a strong one who can't be trusted.
+
+**Fact check.** Give a third fresh subagent the draft and the sources (repo, issues and PRs, transcripts, Notion pages). Ask it to check every claim for strength, scope, attribution and order, and both languages for the same hedges. Run it again after each revision: in December 2026 every revision round of the first two notes turned up new overstatements that the previous round had introduced.
 
 **Copyedit pass.** Give another fresh subagent the draft and §§5–8 of this skill. Ask for flags only: rule violations, overused passive voice, repeated phrasing, filler, sentences over the length limits, paragraphs in the wrong order, and sentences that carry no weight. Take its flags, never its rewrites, and ignore any praise.
 
