@@ -133,11 +133,11 @@ export const WORKS: Project[] = [
     stats: [
       { en: '2,000 bot runs per class', zh: '每职业 2,000 局模拟' },
       { en: 'Balance guardrails in CI', zh: 'CI 平衡护栏' },
-      { en: 'Playable on phones', zh: '手机也能玩' },
+      { en: 'Chinese & English', zh: '中英双语' },
     ],
     image: '/img/spire.jpg',
     imageWidth: 1920,
-    imageAlt: 'A turn-based card battle with an armored hero, a green ooze showing its next move and five cards in hand',
+    imageAlt: 'A turn-based card battle: an armored hero, a burrowing beast showing its next attack, five cards in hand and the Ember gauge with Stoke and Temper',
     demo: 'https://animenzzz128.github.io/spire-of-ashes/',
     repo: 'https://github.com/animenzzz128/spire-of-ashes',
   },
@@ -147,8 +147,8 @@ export const WORKS: Project[] = [
     name: 'Level 0: Threshold',
     tagline: { en: 'A Backrooms survival-horror shooter for the browser', zh: '后室题材的网页生存恐怖射击' },
     blurb: {
-      en: 'Find four tapes in a seeded maze while the level wakes up around you. Three entities need three different answers, and every texture and sound is made in code.',
-      zh: '在按种子生成的迷宫里找齐四盘录像带，关卡会一点点“醒来”。三种敌人要用三种办法对付，所有贴图和声音都由代码生成。',
+      en: 'Find four tapes in a seeded maze while the level wakes up around you. Three entities need three different answers; the level’s textures and all sound are made in code.',
+      zh: '在按种子生成的迷宫里找齐四盘录像带，关卡会一点点“醒来”。三种敌人要用三种办法对付；关卡贴图和所有声音都由代码生成。',
     },
     stats: [
       { en: 'Playable in the browser', zh: '浏览器直接玩' },
