@@ -68,7 +68,7 @@ export const NOTES: Note[] = [
     body: [
       { p: { en: 'TouTouLe reads a job posting and pulls out eligibility, application caps, the deadline and required materials. Not every field is equal. A slightly wrong materials list is an annoyance; a wrong deadline or a missed application cap costs an opportunity. A single accuracy score averages the two together and hides the errors I care about.', zh: '投投乐读一条招聘信息，抽取申请资格、投递上限、截止日期和所需材料。字段的分量并不一样：材料清单略有出入只是麻烦，截止日期错了或漏掉投递上限，就会错过机会。一个总准确率把两者平均在一起，恰好掩盖了我最在意的那类错误。' } },
       { h: { en: 'Tier the fields', zh: '先给字段分层' } },
-      { p: { en: 'I marked the fields where an error costs an opportunity as critical, and scored them on their own. Across 50 labeled postings that gave 249 critical values to check.', zh: '我把“错了会错过机会”的字段标为关键字段，单独打分。50 条人工标注的招聘信息里，一共有 249 个关键字段值需要检查。' } },
+      { p: { en: 'I marked the fields where an error costs an opportunity as critical, and scored them on their own. Across 50 labeled postings that gave 249 critical values to check.', zh: '我把“错了会错过机会”的字段标为关键字段，单独打分。50 条标注过的招聘信息里，一共有 249 个关键字段值需要检查。' } },
       { h: { en: 'Count two kinds of failure', zh: '分开数两类失败' } },
       { p: { en: 'For critical fields I track two failures separately, because they pull in opposite directions:', zh: '关键字段上我分开追踪两类失败，因为它们此消彼长：' } },
       { list: [
