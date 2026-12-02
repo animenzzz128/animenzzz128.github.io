@@ -70,7 +70,7 @@ export default function TouTouLe() {
             { en: 'Decide what a hand score measures before collecting it. Mine measured priority, while the scorer rated résumé fit.', zh: '收集人工打分之前先定义清楚它衡量什么。我的打分衡量的是优先级，而模型评的是简历匹配度。' },
           ]} />
           <div className="links">
-            <a href="https://toutoule-uz7gtw3pxwffgea8l8mgwq.streamlit.app/" target="_blank" rel="noopener"><span className="en">Live demo</span><span className="zh">在线 Demo</span> ↗</a>
+            <a href="https://animenzzz128.github.io/toutoule/" target="_blank" rel="noopener"><span className="en">Live demo</span><span className="zh">在线 Demo</span> ↗</a>
             <a href="https://github.com/animenzzz128/toutoule" target="_blank" rel="noopener">GitHub ↗</a>
             <a href="https://github.com/animenzzz128/toutoule/blob/main/docs/01_PRD.md" target="_blank" rel="noopener">PRD ↗</a>
             <a href="https://github.com/animenzzz128/toutoule/blob/main/docs/06_DECISION_LOG.md" target="_blank" rel="noopener"><span className="en">Decision log</span><span className="zh">决策日志</span> ↗</a>
