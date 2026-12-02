@@ -66,7 +66,7 @@
   },
   "/notes": {
     "title": "Notes · Jiaqi (Jacky) Yao",
-    "description": "Short notes by Jiaqi (Jacky) Yao on evaluating and building AI products.",
+    "description": "Short notes by Jiaqi (Jacky) Yao on building and evaluating AI products, and on learning the job.",
     "image": "/og/home.png"
   },
   "/notes/score-by-cost-of-error": {
@@ -78,5 +78,15 @@
     "title": "Test the scorer as hard as the model · Jiaqi (Jacky) Yao",
     "description": "Dayweave's first AI eval scored 58/63; three of five failures were a validator bug. Re-scored: 61/63.",
     "image": "/og/dayweave.png"
+  },
+  "/notes/staging-on-real-infrastructure": {
+    "title": "Staging on real infrastructure caught what the unit tests could not · Jiaqi (Jacky) Yao",
+    "description": "On Grad Trip, a fix passed its unit tests and still lost 1 of 8 simultaneous joins on real storage. A staging test from the acceptance criteria caught it before release.",
+    "image": "/og/gradplanner.png"
+  },
+  "/notes/work-a-reader-can-check": {
+    "title": "Work counts when a reader can check it · Jiaqi (Jacky) Yao",
+    "description": "Coffee chats with PMs, strategy people and a founder showed me three things a reader could not check in my work: who built what, how well it works, and whether anyone wants it.",
+    "image": "/og/home.png"
   }
 }

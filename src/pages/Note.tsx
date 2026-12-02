@@ -7,12 +7,12 @@ export default function Note() {
   const { slug } = useParams();
   const note = NOTES.find((n) => n.slug === slug);
   if (!note) return <NotFound />;
-  const next = NOTES.find((n) => n.slug !== note.slug);
+  const next = NOTES.length > 1 ? NOTES[(NOTES.indexOf(note) + 1) % NOTES.length] : undefined;
   return (
     <div className="wrap page">
       <p className="crumbs"><Link to="/notes">← <T en="All notes" zh="全部笔记" /></Link></p>
       <article className="article">
-        <small className="article-meta"><T {...note.date} /> · <Link to={note.project.to}>{note.project.name}</Link></small>
+        <small className="article-meta"><T {...note.date} /> · {note.project ? <Link to={note.project.to}>{note.project.name}</Link> : note.topic && <T {...note.topic} />}</small>
         <h1><T {...note.title} /></h1>
         <p className="article-lede"><T {...note.summary} /></p>
         {note.body.map((b, i) =>
@@ -20,7 +20,7 @@ export default function Note() {
           : 'list' in b ? <ul key={i}>{b.list.map((li, j) => <li key={j}><T {...li} /></li>)}</ul>
           : <p key={i}><T {...b.p} /></p>,
         )}
-        <p className="links"><Link className="btn" to={note.project.to}><T en={`Read the ${note.project.name} case study`} zh={`查看 ${note.project.name} 项目详情`} /> →</Link></p>
+        {note.project && <p className="links"><Link className="btn" to={note.project.to}><T en={`Read the ${note.project.name} case study`} zh={`查看 ${note.project.name} 项目详情`} /> →</Link></p>}
       </article>
       {next && (
         <Link className="next-proj" to={`/notes/${next.slug}`}>
