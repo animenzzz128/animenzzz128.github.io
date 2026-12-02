@@ -4,8 +4,6 @@ export type Block = { p: Bi } | { h: Bi } | { list: Bi[] };
 /** A note links to one project, or carries a topic label instead. `credit` notes AI drafting help. */
 export type Note = { slug: string; date: Bi; title: Bi; summary: Bi; project?: { name: string; to: string }; topic?: Bi; credit?: Bi; body: Block[] };
 
-const AI_CREDIT: Bi = { en: 'Drafted with Claude from my own notes, at my direction.', zh: '由 Claude 根据我自己的笔记、按我的要求起草。' };
-
 export const NOTES: Note[] = [
   {
     slug: 'skeleton-before-spec',
@@ -13,7 +11,6 @@ export const NOTES: Note[] = [
     title: { en: 'Ship the skeleton before the spec', zh: '先让骨架上线，再写规格' },
     summary: { en: 'I built three products with AI coding agents, each with a different process. The one with the least paperwork went live first and surprised me least. Here is what I kept from each.', zh: '我和 AI 编程 agent 一起做了三个产品，每个用的流程都不一样。文档最少的那个最先上线，意外也最少。这篇记下我从每个项目里留下了什么。' },
     topic: { en: 'Process', zh: '流程' },
-    credit: AI_CREDIT,
     body: [
       { p: { en: 'This autumn I shipped three products where an AI coding agent wrote most of the code and I owned direction, acceptance and review: TouTouLe, Dayweave, and a web app for a class team project. Each started with a different process, so by the end I had an accidental comparison.', zh: '今年秋天我做了三个产品，代码大多由 AI 编程 agent 写，我负责方向、验收和 review：投投乐、Dayweave，以及一门课的小组项目网站。三个项目的起步方式各不相同，做完回头看，正好成了一组对照。' } },
       { h: { en: 'Three ways to start', zh: '三种起步方式' } },
@@ -51,7 +48,6 @@ export const NOTES: Note[] = [
     title: { en: 'Building it is not the evidence', zh: '做出来，不等于证明了' },
     summary: { en: 'A run of coffee chats this autumn kept circling one gap: I was showing effort, and the people I talked to were looking for evidence. What that changed in my resume, my projects and the way I ask questions.', zh: '今年秋天的一系列 coffee chat 反复指向同一个缺口：我在展示努力，对方在找证据。这篇记下它改变了我的简历、项目，以及我提问的方式。' },
     topic: { en: 'Coffee chats', zh: 'Coffee chat' },
-    credit: AI_CREDIT,
     body: [
       { p: { en: 'This autumn I had a run of coffee chats with product managers, strategy people and a founder. I went in asking how to get into AI product work. Reading my notes afterwards, the most useful answers were about something I had not asked: what counts as evidence. Names and details are left out; several conversations are merged.', zh: '今年秋天，我和几位产品经理、做战略的人以及一位创业者陆续聊了 coffee chat。我原本想问的是怎么进入 AI 产品方向。事后回看笔记，最有用的回答其实是关于一个我没问出口的问题：什么才算证据。文中隐去了姓名和细节，也合并了几次对话。' } },
       { h: { en: 'My resume hid the work they cared about', zh: '简历把对方最在意的部分藏起来了' } },

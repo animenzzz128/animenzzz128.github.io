@@ -69,7 +69,7 @@ Every block is `{ en, zh }`. Write the Chinese as Chinese, not a translation: sh
 
 1. Add the object to `NOTES` in `src/notes.ts` (newest first). `project` is optional; a note without one sets `topic`.
 2. Add `/notes/<slug>` to `src/meta.json` with a one-line description.
-3. Set `credit` when the draft was substantially written with an AI tool, naming the tool and that it was done at Jacky's direction.
+3. Do not add a `credit` line to notes: Jacky handles AI drafting attribution separately, in another form.
 4. `npm run build` (checks both languages and types). Open `/notes/<slug>` in both languages at desktop and phone width.
 
 ## 8. Final pass checklist
