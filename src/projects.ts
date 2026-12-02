@@ -53,7 +53,7 @@ export const WORKS: Project[] = [
     },
     stats: [
       { en: '0 password leaks in the eval', zh: '评测中 0 次泄露密码' },
-      { en: '65 iterations in seven days', zh: '7 天 65 轮迭代' },
+      { en: '68 iterations in a week', zh: '一周 68 轮迭代' },
       { en: 'Live on desktop and phone', zh: '已上线，电脑手机可玩' },
     ],
     image: '/img/grandma.jpg',
@@ -133,7 +133,7 @@ export const WORKS: Project[] = [
     stats: [
       { en: '2,000 bot runs per class', zh: '每职业 2,000 局模拟' },
       { en: 'Balance guardrails in CI', zh: 'CI 平衡护栏' },
-      { en: 'Chinese & English', zh: '中英双语' },
+      { en: 'Playable on phones', zh: '手机也能玩' },
     ],
     image: '/img/spire.jpg',
     imageWidth: 1920,
@@ -153,11 +153,11 @@ export const WORKS: Project[] = [
     stats: [
       { en: 'Playable in the browser', zh: '浏览器直接玩' },
       { en: '3 entities, 3 counters', zh: '3 种敌人 3 种解法' },
-      { en: 'All art and sound in code', zh: '美术与声音全由代码生成' },
+      { en: 'Blender-built 3D monsters', zh: 'Blender 构建的 3D 怪物' },
     ],
     image: '/img/level0.jpg',
     imageWidth: 1920,
-    imageAlt: 'Level 0 title screen over a long yellow office corridor',
+    imageAlt: 'Level 0 title screen with layout, difficulty and settings, over a yellow office corridor',
     demo: 'https://animenzzz128.github.io/level-0-survive/',
     repo: 'https://github.com/animenzzz128/level-0-survive',
   },
