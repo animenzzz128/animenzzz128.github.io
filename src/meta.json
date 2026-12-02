@@ -66,7 +66,7 @@
   },
   "/notes": {
     "title": "Notes · Jiaqi (Jacky) Yao",
-    "description": "Short notes by Jiaqi (Jacky) Yao on evaluating and building AI products.",
+    "description": "Short notes by Jiaqi (Jacky) Yao on building and evaluating AI products, and on learning the job.",
     "image": "/og/home.png"
   },
   "/notes/score-by-cost-of-error": {
@@ -78,5 +78,15 @@
     "title": "Test the scorer as hard as the model · Jiaqi (Jacky) Yao",
     "description": "Dayweave's first AI eval scored 58/63; three of five failures were a validator bug. Re-scored: 61/63.",
     "image": "/og/dayweave.png"
+  },
+  "/notes/skeleton-before-spec": {
+    "title": "Ship the skeleton before the spec · Jiaqi (Jacky) Yao",
+    "description": "Three products built with AI coding agents, three processes. Deploy an empty app first, write stories as acceptance criteria, put rules in code.",
+    "image": "/og/home.png"
+  },
+  "/notes/building-is-not-evidence": {
+    "title": "Building it is not the evidence · Jiaqi (Jacky) Yao",
+    "description": "What a run of coffee chats taught me about showing evidence instead of effort, in a resume, a project and a conversation.",
+    "image": "/og/home.png"
   }
 }

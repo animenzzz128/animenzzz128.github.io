@@ -1,9 +1,82 @@
 import type { Bi } from './lang';
 
 export type Block = { p: Bi } | { h: Bi } | { list: Bi[] };
-export type Note = { slug: string; date: Bi; title: Bi; summary: Bi; project: { name: string; to: string }; body: Block[] };
+/** A note links to one project, or carries a topic label instead. `credit` notes AI drafting help. */
+export type Note = { slug: string; date: Bi; title: Bi; summary: Bi; project?: { name: string; to: string }; topic?: Bi; credit?: Bi; body: Block[] };
+
+const AI_CREDIT: Bi = { en: 'Drafted with Claude from my own notes, at my direction.', zh: '由 Claude 根据我自己的笔记、按我的要求起草。' };
 
 export const NOTES: Note[] = [
+  {
+    slug: 'skeleton-before-spec',
+    date: { en: 'Dec 2026', zh: '2026.12' },
+    title: { en: 'Ship the skeleton before the spec', zh: '先让骨架上线，再写规格' },
+    summary: { en: 'I built three products with AI coding agents, each with a different process. The one with the least paperwork went live first and surprised me least. Here is what I kept from each.', zh: '我和 AI 编程 agent 一起做了三个产品，每个用的流程都不一样。文档最少的那个最先上线，意外也最少。这篇记下我从每个项目里留下了什么。' },
+    topic: { en: 'Process', zh: '流程' },
+    credit: AI_CREDIT,
+    body: [
+      { p: { en: 'This autumn I shipped three products where an AI coding agent wrote most of the code and I owned direction, acceptance and review: TouTouLe, Dayweave, and a web app for a class team project. Each started with a different process, so by the end I had an accidental comparison.', zh: '今年秋天我做了三个产品，代码大多由 AI 编程 agent 写，我负责方向、验收和 review：投投乐、Dayweave，以及一门课的小组项目网站。三个项目的起步方式各不相同，做完回头看，正好成了一组对照。' } },
+      { h: { en: 'Three ways to start', zh: '三种起步方式' } },
+      { list: [
+        { en: 'TouTouLe: I wrote a PRD, a technical spec, an execution plan and an eval spec before the first deploy. It went live about two weeks in.', zh: '投投乐：第一次部署前，我先写了 PRD、技术规格、执行计划和评测规格，大约两周后才上线。' },
+        { en: 'Dayweave: the first version landed as one large commit. Only afterwards did I split work into pull requests, and many of them were stacked on top of each other.', zh: 'Dayweave：第一版是一个很大的提交，之后才拆成 PR，而且很多 PR 是叠在别的 PR 上的。' },
+        { en: 'The class project: by the end of the first iteration an empty app ran at a public staging address, and every push to main redeployed it. Features came after.', zh: '课程项目：第一个迭代结束时，一个空壳应用已经在公网 staging 地址上跑通，每次推送到 main 都自动重新部署。功能是之后才加的。' },
+      ] },
+      { h: { en: 'What the skeleton found', zh: '骨架先上线，发现了什么' } },
+      { p: { en: 'The class project felt slowest at first and turned out fastest. Putting an empty app online in week one surfaced a whole category of problems that never show up locally: static files that do not load, HTTPS headers behind a proxy, form posts rejected by CSRF checks, missing environment variables. In week one each was a small, isolated fix. Found later, mixed in with real features, they would have been much harder to tell apart from feature bugs.', zh: '课程项目一开始感觉最慢，结果最快。第一周就把空壳放到公网，暴露出一整类在本地永远看不到的问题：静态文件加载不了、反向代理后的 HTTPS 头、表单提交被 CSRF 检查拒绝、环境变量缺失。第一周修，每个都是孤立的小问题；如果等到后面和真实功能混在一起，就很难分清是部署问题还是功能 bug。' } },
+      { p: { en: 'The TouTouLe documents were not wasted, but most of the plan was rewritten in the first week of building. What survived was the part written as sentences I could check.', zh: '投投乐的文档没有白写，但计划的大部分在开工第一周就被改写了。留下来的，是那些写成了可以逐条核对的句子的部分。' } },
+      { h: { en: 'Acceptance criteria are the agent’s spec', zh: '验收标准就是给 agent 的规格' } },
+      { p: { en: 'That became the rule I trust most. A user story with criteria like “given X, when Y, then Z”, plus one failure path, goes straight to the agent as its task. Before it opens a pull request, the agent restates each criterion as met or not met, with evidence, and I review against the same list. Vague requirements produced vague code. Checkable ones produced code I could check.', zh: '这成了我最信任的一条规则。一个用户故事写成“给定 X，当 Y，则 Z”这样的验收标准，再加一条失败路径，直接交给 agent 当任务。开 PR 之前，agent 要逐条说明每条标准是否满足、证据是什么，我也按同一张清单 review。需求写得含糊，代码就含糊；需求能核对，代码才能核对。' } },
+      { p: { en: 'One story, one branch, one pull request. Dayweave taught me this the expensive way: once a pull request is built on another unmerged one and the parent gets squash-merged, untangling the history can take longer than the change itself.', zh: '一个故事，一个分支，一个 PR。这是 Dayweave 用高昂代价教会我的：一个 PR 叠在另一个还没合并的 PR 上，父 PR 一旦被 squash 合并，理清历史花的时间可能比改动本身还长。' } },
+      { h: { en: 'Rules belong in code, not in the prompt', zh: '规则写进代码，而不是提示词' } },
+      { p: { en: 'Dayweave reads a calendar and an inbox, and its core promise is that nothing is written to a calendar until you approve an exact request. Writing that promise into the agent instructions felt sufficient until I asked what would happen if the model ignored it. The approval check now lives in the code path. Prompts and docs help an agent behave; tests and CI decide what is allowed to merge.', zh: 'Dayweave 会读取日历和邮箱，它最核心的承诺是：你批准一条确切的请求之前，什么都不会写进日历。起初我觉得把这条写进 agent 的说明就够了，直到我问自己：如果模型忽略它会怎样？现在批准检查放在代码路径里。提示词和文档帮助 agent 守规矩，测试和 CI 才决定什么能合并。' } },
+      { p: { en: 'Privacy worked the same way. In one project I added an error tracker with the setting that is supposed to keep personal data out. It did not cover everything: user input still leaked through request bodies, URL parameters, performance traces and log breadcrumbs. It took two rounds of review and a self-check to find all four paths. The test that finally holds captures everything the SDK would send, at full sampling, through a real server, and searches for the input both raw and URL-encoded. Then I reverted the config to confirm the test fails. A privacy test that has never failed has not been tested.', zh: '隐私也是一样。在一个项目里我接入了错误追踪，并打开了那个“不发送个人数据”的设置。它并没有覆盖全部：用户输入仍会从请求正文、网址参数、性能追踪和日志面包屑里漏出去。我经过两轮 review 加一次自查，才把这四条路径找全。最终靠得住的测试，会截下 SDK 真正要发出的全部内容，采样开到 100%，走真实服务器，并同时搜索原文和 URL 编码后的形式。然后我把配置退回旧版本，确认测试确实会失败。从没失败过的隐私测试，等于没测过。' } },
+      { h: { en: 'Process has a cost too', zh: '流程本身也有成本' } },
+      { p: { en: 'Dayweave also had the heaviest process: several agents in parallel, and handoffs when usage limits ran out. I spent real time building that machinery and never adopted it. A single agent with a small, well-specified task was enough every time. I now add process only after the simple version has visibly failed.', zh: 'Dayweave 的流程也最重：多个 agent 并行，额度用完时还要交接。我花了不少时间搭这套机制，最后并没有采用。每一次，一个 agent 加一个小而清楚的任务就够了。现在我只在简单做法明显失败之后，才加流程。' } },
+      { p: { en: 'The same caution applies to changing models. When TouTouLe moved to a different API provider, the rule I wrote down was to switch the provider first with the model unchanged and confirm the eval matches, then change the model as a separate step with its own hypothesis. Change both at once and any shift in the scores has no explanation.', zh: '换模型也是同样的道理。投投乐换到另一家 API 通道时，我定下的规则是：先只换通道、模型不变，确认评测结果和上次一致；再单独换模型，并先写下假设。两样一起换，分数变了就无法归因。' } },
+      { h: { en: 'What I do on day one now', zh: '现在开工第一天就做的事' } },
+      { list: [
+        { en: 'Deploy an empty app to a public staging address with automatic deploys.', zh: '把空壳应用部署到公网 staging 地址，并开启自动部署。' },
+        { en: 'Write each story as acceptance criteria, including one failure path, and hand that to the agent.', zh: '每个故事都写成验收标准，至少包含一条失败路径，直接交给 agent。' },
+        { en: 'Keep one story per pull request, and never stack them.', zh: '一个故事一个 PR，不叠 PR。' },
+        { en: 'Turn every rule I care about into a test or a CI check.', zh: '每条在乎的规则都变成测试或 CI 检查。' },
+        { en: 'Record decisions when they are made, and skip documents nobody will read again.', zh: '决策做出时就记下来，没人会再读的文档不写。' },
+      ] },
+      { p: { en: 'This comes from three projects, two of them solo and one a small class team. I have not tried it on a larger team or on a codebase I did not start, and I expect parts of it to break there.', zh: '这些结论来自三个项目，两个是我独立做的，一个是课程小组。我还没在更大的团队、或者不是我从零搭起的代码库里试过，预计到那里会有一部分不再适用。' } },
+    ],
+  },
+  {
+    slug: 'building-is-not-evidence',
+    date: { en: 'Dec 2026', zh: '2026.12' },
+    title: { en: 'Building it is not the evidence', zh: '做出来，不等于证明了' },
+    summary: { en: 'A run of coffee chats this autumn kept circling one gap: I was showing effort, and the people I talked to were looking for evidence. What that changed in my resume, my projects and the way I ask questions.', zh: '今年秋天的一系列 coffee chat 反复指向同一个缺口：我在展示努力，对方在找证据。这篇记下它改变了我的简历、项目，以及我提问的方式。' },
+    topic: { en: 'Coffee chats', zh: 'Coffee chat' },
+    credit: AI_CREDIT,
+    body: [
+      { p: { en: 'This autumn I had a run of coffee chats with product managers, strategy people and a founder. I went in asking how to get into AI product work. Reading my notes afterwards, the most useful answers were about something I had not asked: what counts as evidence. Names and details are left out; several conversations are merged.', zh: '今年秋天，我和几位产品经理、做战略的人以及一位创业者陆续聊了 coffee chat。我原本想问的是怎么进入 AI 产品方向。事后回看笔记，最有用的回答其实是关于一个我没问出口的问题：什么才算证据。文中隐去了姓名和细节，也合并了几次对话。' } },
+      { h: { en: 'My resume hid the work they cared about', zh: '简历把对方最在意的部分藏起来了' } },
+      { p: { en: 'A product manager who had worked at a large consumer app asked what one line on my resume actually meant. I explained: in my e-commerce strategy internship I broke a growth metric into its parts, found the step that was below target, and showed that a manual process was capping what the local team could do, which made the case for investing engineering time to automate it. The reply was that this was the product work, and it could not be guessed from the page. On paper I read as an analyst.', zh: '一位在大型消费类 App 做过产品的前辈问我，简历上的某一行到底是什么意思。我解释说：在电商策略实习里，我把一个增长指标按业务公式拆开，找到低于目标的那一环，又说明当地团队受限于人工配置流程，由此论证值得投入工程资源去自动化。对方说，这才是产品工作，可光看简历完全看不出来。纸面上，我像一个分析师。' } },
+      { p: { en: 'The fix is not a better adjective. It is a chain a reader can follow: who had the problem, what limited the current process, what I decided or produced, who built what, and how the result was measured. I am rewriting my experience in that order. The hard link is the fourth one. Saying plainly which part was mine and which part was the engineers’ makes a bullet smaller, and more believable.', zh: '解决办法不是换一个更好的形容词，而是一条读者能跟上的链条：谁遇到了问题，现有流程卡在哪里，我做了什么判断或产出，谁做了什么，结果怎么衡量。我正按这个顺序重写经历。最难的是第四环：说清哪部分是我的、哪部分是工程师的，会让一条经历看起来更小，但也更可信。' } },
+      { h: { en: 'In AI products, acceptance becomes evaluation', zh: '在 AI 产品里，验收变成了评测' } },
+      { p: { en: 'An AI product manager who works closely with researchers described the part of the job I had most underrated. A normal feature passes or fails. A model’s output is uncertain, so the PM has to define what “useful and acceptable” means across many scenarios, explain why those scenarios and that benchmark are the right ones, and then work out with engineering whether the model or the system around it should improve.', zh: '一位和研究员紧密合作的 AI 产品经理，讲到了我最低估的那部分工作。普通功能要么通过、要么不通过；模型的输出却有不确定性，所以 PM 要在许多场景下定义什么叫“有用、可接受”，解释为什么选这些场景、这套 benchmark，再和工程团队一起判断该改进模型本身，还是改进模型周围的系统。' } },
+      { p: { en: 'That reframed my own projects. I had been describing TouTouLe and Dayweave by their features. What a hiring manager can actually judge is the evaluation: which cases, what bar to pass, what failed, and what I did about it. That is why the other notes here are about scorers and the cost of errors rather than features.', zh: '这让我重新看待自己的项目。我之前一直用功能来介绍投投乐和 Dayweave，但招聘经理真正能判断的是评测：选了哪些案例，及格线在哪里，哪里失败了，我又怎么处理。这也是为什么这里的其他几篇笔记写的是评分器和出错代价，而不是功能。' } },
+      { p: { en: 'The same person was candid that nobody could promise personal projects would turn into interviews. I took that as a reason to make each project prove one skill clearly, not as a reason to build more of them.', zh: '对方也坦白说，没人能保证个人项目一定能换来面试。我把这句话理解为：让每个项目把一种能力证明清楚，而不是再多做几个项目。' } },
+      { h: { en: 'Building is cheap now; demand is not', zh: '做东西变便宜了，需求没有' } },
+      { p: { en: 'A founder told me that, looking back, their company had raised money before validating one side of its market, and that raising money and proving demand turned out to be different things. The advice was to stop asking people whether they like your idea, and ask instead about the last time they had the problem, what they use today, and whether they have ever paid to fix it. The book recommended was The Mom Test.', zh: '一位创业者回顾说，他们公司在还没验证市场另一端之前就融到了钱，后来才发现融资和需求成立是两回事。对方的建议是：别再问别人喜不喜欢你的点子，去问对方上一次遇到这个问题是什么时候、现在用什么办法解决、有没有为此付过钱。推荐的书是 The Mom Test。' } },
+      { p: { en: 'When we got to this, I admitted that when a product is not good enough yet, I keep polishing it instead of showing it. AI makes that habit easier to keep: when the next feature takes an evening, there is always a reason to wait. Being able to build quickly and knowing someone needs the thing are two different kinds of evidence, and I had mostly been collecting the first.', zh: '聊到这里，我承认自己在产品还不满意的时候，会倾向继续打磨，而不是拿出去给人看。AI 让这个习惯更容易延续：下一个功能只要一个晚上，总能找到再等等的理由。能快速做出来，和确认有人需要，是两种不同的证据，而我之前收集的大多是前一种。' } },
+      { h: { en: 'How I run the conversation now', zh: '现在我怎么聊' } },
+      { p: { en: 'My notes on my own side of the chats were less flattering. In one, I spent the first half asking versions of “why am I not getting interviews”, and the most useful question, what a PM’s week actually looks like, came in the last five minutes. I also opened with abstract descriptions of my work and only became specific when pushed.', zh: '回看我自己在对话里的表现，就没那么好看了。有一次，我前半场一直在换着法子问“为什么我拿不到面试”，而最有用的问题，也就是 PM 的一周到底在做什么，直到最后五分钟才问出来。我介绍自己的工作时也总是先说得很抽象，被追问才讲具体。' } },
+      { list: [
+        { en: 'Lead with one concrete case in a minute: who, the blocker, what I did, what came out.', zh: '一分钟讲清一个具体案例：谁、卡在哪、我做了什么、结果是什么。' },
+        { en: 'Ask what they would need to see, not whether I am a fit.', zh: '问对方需要看到什么，而不是问我合不合适。' },
+        { en: 'Ask about the day-to-day work early; it produces the most specific advice.', zh: '早点问日常工作，这类问题换来的建议最具体。' },
+        { en: 'When the advice is to reframe or relabel, ask which true facts to put first instead.', zh: '听到“换个说法”“换个包装”的建议时，改问哪些真实的事实应该放在前面。' },
+      ] },
+      { p: { en: 'The last one matters to me. One suggestion I heard was to describe non-AI work as AI work, or to change a job title to match a role. I did not take it. A recruiter will ask follow-up questions, and the chain above only holds if every link in it is true.', zh: '最后一条对我很重要。我听到过一个建议：把不是 AI 的工作说成 AI，或者把职位名称改得更贴近目标岗位。我没有采纳。招聘方会追问，上面那条链条只有每一环都是真的才站得住。' } },
+      { h: { en: 'What I am still unsure about', zh: '还不确定的地方' } },
+      { p: { en: 'These were a handful of people, mostly in North American tech, each describing their own path, and none of it is data about the market. They agreed on evidence more than on direction. Most suggested reaching product in steps, through strategy or operations roles that sit close to AI products, rather than holding out for an AI PM title. I am doing that while keeping the projects going, and I will know in a few months whether it was the right call.', zh: '这只是几个人，大多在北美科技行业，各自讲的是自己的路径，不能当作市场数据。他们在“证据”上的看法比在“方向”上更一致。多数人建议分步走：先进入离 AI 产品近的策略或运营岗位，而不是只等 AI PM 的头衔。我正在这样做，同时继续做项目。这个判断对不对，要几个月后才知道。' } },
+    ],
+  },
   {
     slug: 'score-by-cost-of-error',
     date: { en: 'Oct 2026', zh: '2026.10' },
