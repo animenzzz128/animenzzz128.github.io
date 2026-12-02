@@ -20,7 +20,6 @@ export default function Note() {
           : 'list' in b ? <ul key={i}>{b.list.map((li, j) => <li key={j}><T {...li} /></li>)}</ul>
           : <p key={i}><T {...b.p} /></p>,
         )}
-        {note.credit && <p className="note"><T {...note.credit} /></p>}
         {note.project && <p className="links"><Link className="btn" to={note.project.to}><T en={`Read the ${note.project.name} case study`} zh={`查看 ${note.project.name} 项目详情`} /> →</Link></p>}
       </article>
       {next && (
