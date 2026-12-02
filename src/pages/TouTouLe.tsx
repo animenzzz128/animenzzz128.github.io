@@ -5,13 +5,16 @@ import ProjectPage from '../components/ProjectPage';
 // docs/01_PRD.md, docs/eval/*; on 2026-12-02 `uv run pytest`: 497 passed, 1 skipped, and the web app's Vitest: 10 passed.
 // Screenshots: the live web app at animenzzz128.github.io/toutoule, 1280×800 at 1.5×, 2026-12-02.
 // README: daily discovery is not built yet.
+// Fact-checked 2026-12-02: manual field-finding is the measured 5 min median (docs/eval/baseline.md, retro M1); the
+// PRD's 15–20 min triage figure was never measured. Labels model-drafted, 22/25 blind agreement, 3 owner errors (D-008).
+// Code by Claude Code, plus Codex from D-014 (#81).
 export default function TouTouLe() {
   return (
     <ProjectPage id="toutoule">
       <article className="case" id="toutoule">
         <div className="case-meta">
           <strong>投投乐 TouTouLe</strong>
-          <span><span className="en">Product, evals &amp; launch, solo; AI-assisted build</span><span className="zh">产品、评测与上线（独立完成），AI 辅助开发</span></span>
+          <span><span className="en">Product, evals &amp; launch, solo; code written by AI agents</span><span className="zh">产品、评测与上线（独立完成），代码由 AI 编程代理编写</span></span>
           <span>2026.09 —</span>
           <span>Python · Claude API · Pydantic · SQLite · React · TypeScript</span>
         </div>
@@ -22,16 +25,16 @@ export default function TouTouLe() {
           </div>
           <figure className="shot">
             <img src="/img/toutoule.jpg" srcSet="/img/toutoule-960.jpg 960w, /img/toutoule.jpg 1920w" sizes="(max-width: 720px) 100vw, 880px" width="1920" height="1200" alt="TouTouLe web app: choose a posting, then key facts stated, best résumé fit and rule flags, with the Decide panel on the right" />
-            <figcaption><span className="en">The web app in three steps: choose a posting (input), read the result (output), decide (your call). It replays saved runs on a fictional sample résumé and never calls a model.</span><span className="zh">网页应用分三步：选职位（输入）、看结果（输出）、做决定（你来定）。它回放用虚构示例简历跑好的结果，从不调用模型。</span></figcaption>
+            <figcaption><span className="en">The web app in three steps: choose a posting (input), read the result (output), decide (your call). It replays saved runs on fictional sample résumés and never calls a model.</span><span className="zh">网页应用分三步：选职位（输入）、看结果（输出）、做决定（你来定）。它回放用虚构示例简历跑好的结果，从不调用模型。</span></figcaption>
           </figure>
           <Brief items={[
             { label: { en: 'What:', zh: '做了什么：' }, text: { en: 'A tool that reads a pasted job posting and pulls out eligibility, application caps, deadline and materials, each with a quote checked against the posting. Nothing is submitted for me.', zh: '一个读 JD 的工具：抽取资格、投递上限、截止日期和材料要求，每项都附原文引用并由代码核对。它不会替我投递任何东西。' } },
             { label: { en: 'Key decision:', zh: '关键决定：' }, text: { en: 'Evidence or nothing, and rules rather than the model decide eligibility.', zh: '没有证据就不算数；资格由规则判断，而不是模型。' } },
-            { label: { en: 'Result:', zh: '结果：' }, text: { en: 'Critical hallucinations fell from 20 to 8 of 249 fields in a fresh run (−60%), with critical misses at 6 of 67. The targets it missed are reported, not hidden.', zh: '复跑中关键字段幻觉从 249 个字段中的 20 个降到 8 个（−60%），关键漏检为 6/67；没达标的指标也如实公开。' } },
+            { label: { en: 'Result:', zh: '结果：' }, text: { en: 'Critical hallucinations fell from 20 to 8 of 249 fields in a fresh run (−60%), with critical misses at 6 of 67. Four of five extraction targets were missed. Hallucination is the only metric where it beats the plain prompt: it ties or trails on critical misses and critical accuracy, and trails on important-field accuracy and recall. All of it is in the table below.', zh: '复跑中关键字段幻觉从 249 个字段中的 20 个降到 8 个（−60%），关键漏检为 6/67。5 项抽取指标中有 4 项没达标。它只在幻觉这一项上优于普通提示词：关键字段漏检和关键字段准确率持平或略差，重要字段准确率和召回率更差。下表全部列出。' } },
           ]} />
           <dl className="prm">
-            <div><dt><span className="en">Problem</span><span className="zh">问题</span></dt><dd><span className="en">Each posting took 15–20 minutes to check eligibility, application caps, deadline and required materials, and mistakes landed where they cost most.</span><span className="zh">每条 JD 要花 15–20 分钟核对资格、投递上限、截止日期和材料要求，而最容易出错的恰好是代价最高的地方。</span></dd></div>
-            <div><dt><span className="en">My role</span><span className="zh">我的角色</span></dt><dd><span className="en">Solo: PRD, decision log, eval design, labeling and launch, with the code written with AI assistance.</span><span className="zh">独立负责 PRD、决策日志、评测设计、标注和上线；代码由 AI 辅助编写。</span></dd></div>
+            <div><dt><span className="en">Problem</span><span className="zh">问题</span></dt><dd><span className="en">Finding eligibility, application caps, deadline and required materials in a posting by hand took a median of 5 minutes (5 postings timed), and in a blind check I got 3 of 25 critical fields wrong, on exactly the fields where an error costs an application.</span><span className="zh">人工在一条 JD 里找出资格、投递上限、截止日期和材料要求，实测中位数 5 分钟（计时 5 条）；盲测中我在 25 个关键字段里错了 3 个，而这些恰恰是一旦弄错就会浪费投递机会的字段。</span></dd></div>
+            <div><dt><span className="en">My role</span><span className="zh">我的角色</span></dt><dd><span className="en">Solo owner: PRD, decision log, eval design, label review and launch. Another model drafted the eval labels; I labeled 5 postings blind as a check, read through the rest, and checked every critical-field disagreement against the posting. AI coding agents (Claude Code and Codex) wrote the code under my direction.</span><span className="zh">独立负责 PRD、决策日志、评测设计、标注审核和上线。评测标注由另一个模型起草；我先盲标 5 条 JD 做对照，通读其余标注，并把每一处关键字段分歧都对照原文核查；代码由 AI 编程代理（Claude Code 和 Codex）按我的方向编写。</span></dd></div>
             <div><dt><span className="en">Outcome</span><span className="zh">结果</span></dt><dd><span className="en">A bilingual web app is live on GitHub Pages, with English and Chinese postings. In a fresh run, critical hallucinations fell from 20 to 8 of 249 (−60%) vs. a same-model baseline; critical misses 6 of 67.</span><span className="zh">中英双语网页应用已在 GitHub Pages 上线，含中文和英文 JD。复跑中关键字段幻觉由 20/249 降至 8/249（相对同模型基线下降 60%），关键字段漏检为 6/67。</span></dd></div>
           </dl>
           <figure className="shot">
@@ -66,10 +69,12 @@ export default function TouTouLe() {
                   <tr><td><span className="en">Critical hallucination</span><span className="zh">关键字段幻觉</span></td><td>0 / 249</td><td>20 / 249</td><td className="win">6–8 / 249</td></tr>
                   <tr><td><span className="en">Critical false negative</span><span className="zh">关键字段漏检</span></td><td>≤ 10%</td><td>5 / 67</td><td className="win">5–6 / 67 ✓</td></tr>
                   <tr><td><span className="en">Critical accuracy</span><span className="zh">关键字段准确率</span></td><td>≥ 95%</td><td>94.7%</td><td>88.7–94.7%</td></tr>
+                  <tr><td><span className="en">Important accuracy</span><span className="zh">重要字段准确率</span></td><td>≥ 90%</td><td>45.9%</td><td>33.1–38.9%</td></tr>
+                  <tr><td><span className="en">Reference recall</span><span className="zh">参考答案召回率</span></td><td>≥ 80%</td><td>63.9%</td><td>45.3–46.4%</td></tr>
                 </tbody>
               </table>
             </div>
-            <p className="caption"><span className="en">Ranges are the derived and fresh v4 runs. Prompts were tuned on the same 50 postings, so there is no held-out set yet.</span><span className="zh">区间为 v4 的两次运行结果。提示词是在同一批 50 条 JD 上调的，目前还没有独立测试集。</span></p>
+            <p className="caption"><span className="en">Ranges are the derived and fresh v4 runs. Prompts were tuned on the same 50 postings, so there is no held-out set yet. Part of the drop in the last two rows is a scoring artifact: the labels are in English, so a correct Chinese answer counts as a miss.</span><span className="zh">区间为 v4 的两次运行结果。提示词是在同一批 50 条 JD 上调的，目前还没有独立测试集。最后两行的下降有一部分来自评分方式：标注是英文的，正确的中文答案也会被算成没答对。</span></p>
           </div>
           <Reflection items={[
             { en: 'Hold out a test set before tuning. The prompts were tuned on the same 50 postings they were scored on.', zh: '调提示词之前先留出独立测试集。这次的提示词是在用来评分的同一批 50 条 JD 上调的。' },
