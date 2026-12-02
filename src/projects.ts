@@ -79,7 +79,7 @@ export const WORKS: Project[] = [
     image: '/img/toutoule.png',
     imageWidth: 2560,
     imageAlt: 'TouTouLe triage form, with a sidebar showing the sample profile in use',
-    demo: 'https://toutoule-uz7gtw3pxwffgea8l8mgwq.streamlit.app/',
+    demo: 'https://animenzzz128.github.io/toutoule/',
     repo: 'https://github.com/animenzzz128/toutoule',
   },
   {
