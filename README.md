@@ -2,8 +2,6 @@
 
 Personal site of Jiaqi (Jacky) Yao: https://animenzzz128.github.io
 
-Built with Claude Code under Jacky Yao's direction. (This credit used to sit in the site footer; it moved here to keep the page clean.)
-
 A React + Vite + TypeScript app with one page per section. GitHub Actions builds it on every push to `main` and deploys it to GitHub Pages (`.github/workflows/deploy.yml`; Pages source must be set to "GitHub Actions").
 
 ```sh
