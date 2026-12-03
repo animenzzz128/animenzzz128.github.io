@@ -1,11 +1,13 @@
 import { useRef, useState, type CSSProperties } from 'react';
 import T from './T';
+import { event } from '../analytics';
 
 export default function Contact() {
   const email = useRef<HTMLSpanElement>(null);
   const [copied, setCopied] = useState(false);
 
   function copy() {
+    event('contact/email-copy');
     const select = () => {
       if (!email.current) return;
       const r = document.createRange();
@@ -31,6 +33,7 @@ export default function Contact() {
           <a className="btn" href="https://github.com/animenzzz128" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
         <p className="foot">New Haven, CT · <T en="Open to full-time roles in North America and China" zh="关注北美与国内的全职机会" /></p>
+        <p className="foot"><T en="This site counts visits anonymously, with no cookies and no personal data." zh="本站使用不含 cookie 的匿名访问统计，不收集个人信息。" /></p>
       </div>
     </section>
   );

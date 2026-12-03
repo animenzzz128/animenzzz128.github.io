@@ -4,6 +4,7 @@ import { FILM } from '../projects';
 import { cjkFonts } from '../fonts';
 import type { TicketLayout } from '../opening/scene';
 import T from './T';
+import { event } from '../analytics';
 
 const CAPTIONS = [
   { en: 'The title wall', zh: '展名墙' },
@@ -84,7 +85,7 @@ export default function Intro() {
   const skipRef = useRef<() => void>(() => {});
 
   useEffect(() => {
-    const play = () => { if (canPlay()) { setChapter(0); setOn(true); } };
+    const play = () => { if (canPlay()) { setChapter(0); setOn(true); event('intro/play'); } };
     window.addEventListener(PLAY, play);
     return () => window.removeEventListener(PLAY, play);
   }, []);
@@ -96,12 +97,12 @@ export default function Intro() {
     let giveUp: ReturnType<typeof setTimeout> | undefined;
     let film: { frame: (t: number) => number; resize: () => void; dispose: () => void } | null = null;
     const stop = () => { dead = true; cancelAnimationFrame(raf); clearTimeout(giveUp); film?.dispose(); film = null; };
-    const end = () => { stop(); setOn(false); };
+    const end = (how?: 'done' | 'skip' | 'slow') => { stop(); setOn(false); if (how && hold === null) event(`intro/${how}`); };
     // Skipping fades the film out from wherever it is; before the film has started there is nothing to fade.
-    const skip = () => { if (!started || hold !== null) end(); else if (!skipAt) skipAt = performance.now(); };
+    const skip = () => { if (!started || hold !== null) end('skip'); else if (!skipAt) skipAt = performance.now(); };
     skipRef.current = skip;
     // Nobody should wait on an intro: if it is not running within three seconds, show the page.
-    giveUp = setTimeout(() => { if (!started) end(); }, 3000);
+    giveUp = setTimeout(() => { if (!started) end('slow'); }, 3000);
 
     (async () => {
       try {
@@ -139,7 +140,7 @@ export default function Intro() {
           if (skipAt) alpha *= 1 - (now - skipAt) / 280;
           if (root.current) root.current.style.opacity = String(Math.max(0, alpha));
           caption(t);
-          if (t >= END || alpha <= 0) return end();
+          if (t >= END || alpha <= 0) return end(skipAt ? 'skip' : 'done');
           raf = requestAnimationFrame(tick);
         };
         raf = requestAnimationFrame(tick);

@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { NOTES } from '../notes';
 import T from '../components/T';
 import NotFound from './NotFound';
+import ReadEnd from '../components/ReadEnd';
 
 export default function Note() {
   const { slug } = useParams();
@@ -22,6 +23,7 @@ export default function Note() {
         )}
         {note.project && <p className="links"><Link className="btn" to={note.project.to}><T en={`Read the ${note.project.name} case study`} zh={`查看 ${note.project.name} 项目详情`} /> →</Link></p>}
       </article>
+      <ReadEnd key={note.slug} name={`note-${note.slug}`} />
       {next && (
         <Link className="next-proj" to={`/notes/${next.slug}`}>
           <span className="eyebrow"><T en="Next note" zh="下一篇" /></span>

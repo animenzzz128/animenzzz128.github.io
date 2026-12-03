@@ -4,7 +4,7 @@ import meta from '../meta.json';
 import { useLang } from '../lang';
 import Contact from './Contact';
 import T from './T';
-import { track } from '../analytics';
+import { event, track } from '../analytics';
 import { scrollToElement, scrollToTop } from '../scroll';
 
 // Sections of the old single-page site, so links already shared keep working.
@@ -59,8 +59,8 @@ export default function Layout() {
             </div>
             <a className="nav-cta" href="#contact"><T en="Contact me" zh="联系我" /></a>
             <div className="lang" role="group" aria-label="Language">
-              <button type="button" aria-pressed={lang === 'en'} onClick={() => setLang('en')}>EN</button>
-              <button type="button" aria-pressed={lang === 'zh'} onClick={() => setLang('zh')}>中文</button>
+              <button type="button" aria-pressed={lang === 'en'} onClick={() => { if (lang !== 'en') event('lang/en'); setLang('en'); }}>EN</button>
+              <button type="button" aria-pressed={lang === 'zh'} onClick={() => { if (lang !== 'zh') event('lang/zh'); setLang('zh'); }}>中文</button>
             </div>
           </nav>
         </div>
