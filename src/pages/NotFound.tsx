@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
 import T from '../components/T';
+import { event } from '../analytics';
 
 export default function NotFound() {
+  useEffect(() => { event(`404${location.pathname}`); }, []);
   return (
     <div className="wrap page">
       <section>

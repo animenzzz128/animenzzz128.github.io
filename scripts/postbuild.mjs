@@ -22,4 +22,9 @@ for (const [route, m] of Object.entries(meta)) {
   writeFileSync(`dist${route}/index.html`, page(route, m));
 }
 writeFileSync('dist/404.html', page('/', meta['/']).replace('<head>', '<head>\n<meta name="robots" content="noindex">'));
+// For search engines (Google Search Console reads the sitemap): every route once, the duplicate Grandma route left out.
+const site = 'https://animenzzz128.github.io';
+const routes = Object.keys(meta).filter((r) => r !== '/projects/grandma');
+writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map((r) => `  <url><loc>${site}${r === '/' ? '/' : r}</loc></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
 console.log(`postbuild: ${Object.keys(meta).length - 1} route pages + 404.html`);
