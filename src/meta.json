@@ -6,7 +6,7 @@
   },
   "/projects": {
     "title": "Projects · Jiaqi (Jacky) Yao",
-    "description": "Products Jiaqi (Jacky) Yao designed and shipped with AI coding tools: Dayweave, TouTouLe, Grad Trip and Jacky's Room.",
+    "description": "Products Jiaqi (Jacky) Yao designed and shipped with AI coding tools: Dayweave, TouTouLe, Admit Compass, Grad Trip and Jacky's Room.",
     "image": "/og/home.png"
   },
   "/projects/toutoule": {
@@ -23,6 +23,11 @@
     "title": "Grandma's Wi-Fi Password · Jiaqi (Jacky) Yao",
     "description": "Grandma's Wi-Fi Password, a conversational deduction game where an LLM-powered Grandma is the haystack. Case study by Jiaqi (Jacky) Yao.",
     "image": "/og/grandma.png"
+  },
+  "/projects/compass": {
+    "title": "Admit Compass · Jiaqi (Jacky) Yao",
+    "description": "Admit Compass (择校罗盘), a college search on federal data where every AI figure cites its source. Case study by Jiaqi (Jacky) Yao.",
+    "image": "/og/compass.png"
   },
   "/projects/gradplanner": {
     "title": "Grad Trip · Jiaqi (Jacky) Yao",

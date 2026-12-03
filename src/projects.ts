@@ -83,6 +83,26 @@ export const WORKS: Project[] = [
     repo: 'https://github.com/animenzzz128/toutoule',
   },
   {
+    id: 'compass',
+    kind: 'project',
+    name: '择校罗盘 Admit Compass',
+    tagline: { en: 'College search on federal data, where every AI figure cites its source', zh: '用联邦数据选校，AI 的每个数字都带出处' },
+    blurb: {
+      en: "A five-person team's US college search: federal data on 2,462 schools, one-sentence search, similar schools, shortlists and comparison. Ask AI answers only from retrieved records, and the server checks every citation and number.",
+      zh: '5 人团队做的美国本科选校工具：2,462 所学校的联邦数据，一句话搜索、相似学校、收藏对比。Ask AI 只用检索到的数据回答，服务器逐个核对引用和数字。',
+    },
+    stats: [
+      { en: 'Live-model eval 87% → 98%', zh: '真实模型评测 87% → 98%' },
+      { en: 'Server-checked citations', zh: '引用与数字由服务器核对' },
+      { en: 'Team of 5 · 3 sprints', zh: '5 人团队 · 3 个 Sprint' },
+    ],
+    image: '/img/compass.jpg',
+    imageWidth: 1920,
+    imageAlt: 'Admit Compass compare page: three schools drawn on one five-axis chart, with shortlist chips beside it',
+    demo: 'https://noble-shape-staging.onrender.com',
+    repo: 'https://github.com/animenzzz128/project-five-guys',
+  },
+  {
     id: 'gradplanner',
     kind: 'project',
     name: '毕业去哪儿 Grad Trip',

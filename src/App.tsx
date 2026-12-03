@@ -9,6 +9,7 @@ const Games = lazy(() => import('./pages/Games'));
 const TouTouLe = lazy(() => import('./pages/TouTouLe'));
 const Dayweave = lazy(() => import('./pages/Dayweave'));
 const GradPlanner = lazy(() => import('./pages/GradPlanner'));
+const Compass = lazy(() => import('./pages/Compass'));
 const Grandma = lazy(() => import('./pages/Grandma'));
 const Room = lazy(() => import('./pages/Room'));
 const Level0 = lazy(() => import('./pages/Level0'));
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="projects/toutoule" element={<TouTouLe />} />
         <Route path="projects/dayweave" element={<Dayweave />} />
         <Route path="projects/gradplanner" element={<GradPlanner />} />
+        <Route path="projects/compass" element={<Compass />} />
         <Route path="games" element={<Games />} />
         <Route path="projects/room" element={<Room />} />
         <Route path="games/grandma" element={<Grandma />} />
