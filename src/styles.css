@@ -224,6 +224,9 @@ td.win { font-weight: 500; }
 .flow > div + div { border-left: 0; }
 .flow small { display: block; font: 500 .7rem/1.4 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .7; margin-bottom: 6px; }
 .flow p { margin: 0; font-size: 1rem; }
+.flow.n4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.flow.n4 p { font-size: .92rem; }
+@media (max-width: 1000px) and (min-width: 761px) { .flow.n4 { grid-template-columns: repeat(2, minmax(0,1fr)); } .flow.n4 > div { border-radius: 0 !important; border-left: 1px solid var(--rule) !important; } }
 @media (max-width: 760px) { .flow { grid-template-columns: 1fr; } .flow > div:first-child { border-radius: 12px 12px 0 0; } .flow > div:last-child { border-radius: 0 0 12px 12px; } .flow > div + div { border-left: 1px solid var(--rule); border-top: 0; } }
 
 /* photos */
