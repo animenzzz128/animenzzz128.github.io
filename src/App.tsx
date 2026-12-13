@@ -1,7 +1,7 @@
 import { lazy } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
-import Home from './pages/Home';
+import HomeHero from './hero/HomeHero';
 
 // Only the home page ships in the first download; each other page loads when it is first opened.
 const Projects = lazy(() => import('./pages/Projects'));
@@ -23,8 +23,9 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 export default function App() {
   return (
     <Routes>
+      {/* The home page is a one-screen interactive hero with its own menu; the inner pages keep the site layout. */}
+      <Route index element={<HomeHero />} />
       <Route element={<Layout />}>
-        <Route index element={<Home />} />
         <Route path="projects" element={<Projects />} />
         <Route path="projects/toutoule" element={<TouTouLe />} />
         <Route path="projects/dayweave" element={<Dayweave />} />
