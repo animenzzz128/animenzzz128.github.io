@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Explore from './Explore';
 import { Link } from 'react-router-dom';
 import { useLang } from '../lang';
 import T from '../components/T';
@@ -58,7 +59,12 @@ function useCursor(dot: React.RefObject<HTMLDivElement>, ring: React.RefObject<H
     if (!matchMedia('(pointer: fine)').matches || !dot.current || !ring.current) return;
     document.documentElement.classList.add('hero-cursor');
     let x = -100, y = -100, rx = -100, ry = -100, raf = 0;
-    const move = (e: PointerEvent) => { x = e.clientX; y = e.clientY; dot.current!.style.transform = `translate(${x}px, ${y}px)`; };
+    const stage = dot.current.closest('.hero-stage');
+    const move = (e: PointerEvent) => {
+      x = e.clientX; y = e.clientY; dot.current!.style.transform = `translate(${x}px, ${y}px)`;
+      // The ring cursor belongs to the hero only; the content below keeps the normal pointer.
+      document.documentElement.classList.toggle('hero-cursor-in', !!stage && stage.contains(e.target as Node));
+    };
     const tick = () => {
       rx += (x - rx) * 0.55; ry += (y - ry) * 0.55;
       ring.current!.style.transform = `translate(${rx}px, ${ry}px)`;
@@ -66,7 +72,7 @@ function useCursor(dot: React.RefObject<HTMLDivElement>, ring: React.RefObject<H
     };
     window.addEventListener('pointermove', move, { passive: true });
     raf = requestAnimationFrame(tick);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('pointermove', move); document.documentElement.classList.remove('hero-cursor'); };
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('pointermove', move); document.documentElement.classList.remove('hero-cursor', 'hero-cursor-in'); };
   }, [dot, ring]);
 }
 
@@ -80,7 +86,7 @@ function useEntrance(root: React.RefObject<HTMLDivElement>) {
     const anims: Animation[] = [];
     const add = (els: HTMLElement[], k: Keyframe[], delay: number, duration: number, easing = ease) =>
       els.forEach((el) => anims.push(el.animate(k, { delay, duration, easing, fill: 'backwards' })));
-    add(q('.h-logo, .h-menu'), [{ opacity: 0, transform: 'translateY(-24px)' }, { opacity: 1, transform: 'none' }], 0, 600);
+    add(q('.h-logo'), [{ opacity: 0, transform: 'translateY(-24px)' }, { opacity: 1, transform: 'none' }], 0, 600);
     add(q('.h-eyebrow'), [{ opacity: 0, letterSpacing: '.9em' }, { opacity: 1, letterSpacing: '.46em' }], 250, 900);
     add(q('.h-title'), [{ opacity: 0, transform: 'translateY(40px)', filter: 'blur(14px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], 450, 900);
     add(q('.h-sub, .h-cap'), [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], 950, 600);
@@ -92,7 +98,6 @@ function useEntrance(root: React.RefObject<HTMLDivElement>) {
 export default function HomeHero() {
   const [lang, setLang] = useLang();
   const [helmet, setHelmet] = useState(false);
-  const [menu, setMenu] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -106,16 +111,58 @@ export default function HomeHero() {
 
   useEffect(() => {
     document.documentElement.classList.add('hero-on');
+    window.scrollTo(0, 0);
     document.title = (meta as Record<string, { title: string }>)['/'].title;
     track({ path: '/', title: document.title });
     return () => document.documentElement.classList.remove('hero-on');
   }, []);
+  // Leaving the hero: the arrow, the first wheel-down at the top, or a sideways swipe on phones all fly to the content.
   useEffect(() => {
-    if (!menu) return;
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenu(false); };
-    window.addEventListener('keydown', esc);
-    return () => window.removeEventListener('keydown', esc);
-  }, [menu]);
+    const r = root.current;
+    if (!r) return;
+    const enter = () => {
+      const target = document.getElementById('explore');
+      if (!target) return;
+      event('hero/enter');
+      window.scrollTo({ top: target.offsetTop, behavior: reduced() ? 'auto' : 'smooth' });
+    };
+    (r as HTMLDivElement & { enter?: () => void }).enter = enter;
+    let busy = 0;
+    const wheel = (e: WheelEvent) => {
+      if (window.scrollY > 4 || e.deltaY <= 0 || e.ctrlKey) return;
+      e.preventDefault();
+      const now = performance.now();
+      if (now - busy < 900) return;
+      busy = now; enter();
+    };
+    let x0 = 0, y0 = 0, t0 = 0;
+    const start = (e: TouchEvent) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = performance.now(); };
+    const end = (e: TouchEvent) => {
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3 && performance.now() - t0 < 700) enter();
+    };
+    r.addEventListener('wheel', wheel, { passive: false });
+    r.addEventListener('touchstart', start, { passive: true });
+    r.addEventListener('touchend', end, { passive: true });
+    return () => { r.removeEventListener('wheel', wheel); r.removeEventListener('touchstart', start); r.removeEventListener('touchend', end); };
+  }, []);
+  const enter = () => (root.current as (HTMLDivElement & { enter?: () => void }) | null)?.enter?.();
+
+  // The hero drifts back and fades as the content scrolls over it.
+  useEffect(() => {
+    const r = root.current;
+    if (!r || reduced()) return;
+    let raf = 0;
+    const on = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const p = Math.min(1, Math.max(0, window.scrollY / window.innerHeight));
+        r.style.setProperty('--leave', p.toFixed(3));
+      });
+    };
+    window.addEventListener('scroll', on, { passive: true });
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', on); };
+  }, []);
 
   function toggleHelmet() {
     const on = !helmet;
@@ -133,24 +180,23 @@ export default function HomeHero() {
   }
 
   return (
+    <>
     <div className="hero-stage" ref={root}>
       <div className="h-frame" ref={frame}>
         <div className="h-scene">
         <img className="h-plate" src={HERO_MEDIA.plate} alt="A 3D cartoon of Jacky in a space suit in front of a glowing planet" />
         {HERO_MEDIA.head && <video className="h-head" ref={video} muted playsInline preload="auto" aria-hidden="true" />}
         <img className="h-helmet" ref={dome} src={HERO_MEDIA.helmet} alt="" />
+        {/* An invisible hit area over the red button printed on the suit, so the press is the rendered button's own. */}
         <button ref={push} type="button" className={`h-push${helmet ? ' lit' : ''}`} aria-pressed={helmet} onClick={toggleHelmet}
-          aria-label={lang === 'zh' ? '戴上或摘下头盔' : 'Put the helmet on or off'}>
-          <span>PUSH</span><span>ME</span>
+          aria-label={lang === 'zh' ? '按下按钮：戴上或摘下头盔' : 'Push the button: helmet on or off'}>
+          <span className="h-push-tip" aria-hidden="true">PUSH ME</span>
         </button>
         </div>
       </div>
 
       <header className="h-head-bar">
         <Link to="/" className="h-logo" aria-label="Jacky Yao, home"><span className="h-disc" aria-hidden="true" /><span>Jacky Yao</span></Link>
-        <button type="button" className="h-menu" aria-expanded={menu} aria-controls="h-nav" aria-label={lang === 'zh' ? '打开菜单' : 'Open menu'} onClick={() => setMenu(true)}>
-          <i /><i /><i />
-        </button>
       </header>
 
       <div className="h-copy">
@@ -162,27 +208,19 @@ export default function HomeHero() {
       <div className="h-cap left">Yale SOM · MMS ’27</div>
       <a className="h-cap right" href={`mailto:${EMAIL}`} onClick={() => event('contact/mailto@hero')}>{EMAIL}</a>
 
-      <nav id="h-nav" className={`h-nav${menu ? ' open' : ''}`} aria-label="Pages" hidden={!menu}>
-        <button type="button" className="h-close" onClick={() => setMenu(false)} aria-label={lang === 'zh' ? '关闭菜单' : 'Close menu'}>×</button>
-        <ul>
-          <li><Link to="/projects"><T en="Projects" zh="项目" /></Link></li>
-          <li><Link to="/games"><T en="Games" zh="游戏" /></Link></li>
-          <li><Link to="/experience"><T en="Experience" zh="经历" /></Link></li>
-          <li><Link to="/about"><T en="About" zh="关于我" /></Link></li>
-          <li><Link to="/notes"><T en="Notes" zh="笔记" /></Link></li>
-        </ul>
-        <div className="h-nav-row">
-          <span className="en"><a href="/resume/Jiaqi_Yao_Resume_EN.pdf" target="_blank" rel="noopener" onClick={() => event('resume/en@hero-menu')}>Résumé (PDF)</a></span>
-          <span className="zh"><a href="/resume/Jiaqi_Yao_Resume_CN.pdf" target="_blank" rel="noopener" onClick={() => event('resume/zh@hero-menu')}>简历 PDF</a></span>
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          <a href="https://www.linkedin.com/in/jiaqi-jacky-yao-94188b25a/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/animenzzz128" target="_blank" rel="noopener">GitHub</a>
-          <button type="button" onClick={() => { const l = lang === 'en' ? 'zh' : 'en'; event(`lang/${l}`); setLang(l); }}>{lang === 'en' ? '中文' : 'English'}</button>
-        </div>
-      </nav>
+      <button type="button" className="h-enter" onClick={enter} aria-label={lang === 'zh' ? '进入网站' : 'Enter the site'}>
+        <span className="h-enter-label"><T en="Scroll to enter" zh="向下滚动进入" /></span>
+        <span className="h-enter-arrow" aria-hidden="true"><i /></span>
+      </button>
+      <div className="h-swipe" aria-hidden="true">
+        <span className="h-swipe-dot" />
+        <span><T en="Swipe to enter" zh="左右滑动进入" /></span>
+      </div>
 
       <div className="h-dot" ref={dot} aria-hidden="true" />
       <div className="h-ring" ref={ring} aria-hidden="true" />
     </div>
+    <Explore lang={lang} setLang={setLang} />
+    </>
   );
 }
