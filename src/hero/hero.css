@@ -23,17 +23,17 @@ html.hero-cursor .hero-stage, html.hero-cursor .hero-stage * { cursor: none; }
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 16%);
   mask-composite: intersect; }
-.h-head { position: absolute; left: calc(510 * var(--k)); top: calc(255 * var(--k)); width: calc(435 * var(--k)); height: calc(450 * var(--k));
+.h-head { position: absolute; left: calc(427.5 * var(--k)); top: calc(56.25 * var(--k)); width: calc(585 * var(--k)); height: calc(573.75 * var(--k));
   object-fit: fill; opacity: 0; transition: opacity .6s;
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 46%, #000 72%, transparent 99%);
-  mask-image: radial-gradient(ellipse 50% 50% at 50% 46%, #000 72%, transparent 99%); }
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 82%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 82%, transparent 100%); }
 .h-head.on { opacity: 1; }
 .h-helmet { position: absolute; left: calc(400 * var(--k)); top: calc(40 * var(--k)); width: calc(640 * var(--k)); height: calc(640 * var(--k));
   mix-blend-mode: screen; opacity: 0; pointer-events: none;
   /* The dome's own metal ring fades out so the glass tucks behind the suit's collar ring. */
   -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 80%); mask-image: linear-gradient(to bottom, #000 70%, transparent 80%); }
 
-.hero-stage .h-push { position: absolute; left: calc(672 * var(--k)); top: calc(697 * var(--k)); width: calc(98 * var(--k)); height: calc(98 * var(--k));
+.hero-stage .h-push { position: absolute; left: calc(670 * var(--k)); top: calc(695 * var(--k)); width: calc(100 * var(--k)); height: calc(100 * var(--k));
   border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
   font-weight: 700; font-size: calc(19 * var(--k)); line-height: 1; letter-spacing: .02em; color: #fff !important;
   background: radial-gradient(circle at 35% 30%, #ff8a7a 0%, #e8262b 38%, #a50d16 78%, #6d0610 100%);
