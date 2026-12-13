@@ -17,7 +17,7 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 function useHeadFollow(video: React.RefObject<HTMLVideoElement>, frame: React.RefObject<HTMLDivElement>) {
   useEffect(() => {
     const v = video.current, f = frame.current;
-    if (!v || !f || reduced()) return;
+    if (!v || !f || !HERO_MEDIA.head || reduced()) return;
     let url = '', gone = false, raf = 0, shown = -1, target = -1, last = performance.now(), seen = false;
     // Whole clip in memory so every seek is instant; a streamed source waits on the network.
     fetch(HERO_MEDIA.head).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => {
@@ -124,24 +124,26 @@ export default function HomeHero() {
     push.current?.animate([{ transform: 'scale(1)' }, { transform: 'scale(.88)' }, { transform: 'scale(1)' }], { duration: 320, easing: 'ease-out' });
     const d = dome.current;
     if (!d) return;
-    const up = { opacity: 0, transform: 'translateY(calc(-70 * var(--u)))' };
+    const up = { opacity: 0, transform: 'translateY(calc(-70 * var(--k)))' };
     const down = { opacity: 1, transform: 'translateY(0)' };
     const keys: Keyframe[] = on
-      ? [up, { opacity: 1, transform: 'translateY(calc(6 * var(--u)))', offset: 0.72 }, down] // drop with a slight overshoot
-      : [down, { opacity: 1, transform: 'translateY(calc(6 * var(--u)))', offset: 0.28 }, up];
+      ? [up, { opacity: 1, transform: 'translateY(calc(6 * var(--k)))', offset: 0.72 }, down] // drop with a slight overshoot
+      : [down, { opacity: 1, transform: 'translateY(calc(6 * var(--k)))', offset: 0.28 }, up];
     d.animate(keys, { duration: reduced() ? 1 : 720, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' });
   }
 
   return (
     <div className="hero-stage" ref={root}>
       <div className="h-frame" ref={frame}>
-        <img className="h-plate" src={HERO_MEDIA.plate} alt="" />
-        <video className="h-head" ref={video} muted playsInline preload="auto" aria-hidden="true" />
+        <div className="h-scene">
+        <img className="h-plate" src={HERO_MEDIA.plate} alt="A 3D cartoon of Jacky in a space suit in front of a glowing planet" />
+        {HERO_MEDIA.head && <video className="h-head" ref={video} muted playsInline preload="auto" aria-hidden="true" />}
         <img className="h-helmet" ref={dome} src={HERO_MEDIA.helmet} alt="" />
         <button ref={push} type="button" className={`h-push${helmet ? ' lit' : ''}`} aria-pressed={helmet} onClick={toggleHelmet}
           aria-label={lang === 'zh' ? '戴上或摘下头盔' : 'Put the helmet on or off'}>
           <span>PUSH</span><span>ME</span>
         </button>
+        </div>
       </div>
 
       <header className="h-head-bar">
