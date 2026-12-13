@@ -1,7 +1,7 @@
 import { lazy } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
-import Home from './pages/Home';
+import Home3 from './v3/Home3';
 
 // Only the home page ships in the first download; each other page loads when it is first opened.
 const Projects = lazy(() => import('./pages/Projects'));
@@ -23,8 +23,9 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 export default function App() {
   return (
     <Routes>
+      {/* The dark landing page has its own nav and footer; the inner pages keep the site layout for now. */}
+      <Route index element={<Home3 />} />
       <Route element={<Layout />}>
-        <Route index element={<Home />} />
         <Route path="projects" element={<Projects />} />
         <Route path="projects/toutoule" element={<TouTouLe />} />
         <Route path="projects/dayweave" element={<Dayweave />} />
