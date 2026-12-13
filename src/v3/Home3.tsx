@@ -39,7 +39,8 @@ function Hero({ lang, setLang }: { lang: 'en' | 'zh'; setLang: (l: 'en' | 'zh') 
       <Nav lang={lang} setLang={setLang} />
       <div className="v3-hero-head">
         <FadeIn as="h1" className="hero-heading v3-h1" delay={0.15} y={40}>
-          <span className="en">Hi, i&apos;m jacky</span><span className="zh">你好，我是嘉骐</span>
+          {/* Same greeting in both languages: it is the page's logo-like display line. */}
+          Hi, i&apos;m jacky
         </FadeIn>
       </div>
       <div className="v3-hero-bottom">
