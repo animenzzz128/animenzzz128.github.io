@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Explore from './Explore';
+import Menu, { MenuButton } from './Menu';
 import { Link } from 'react-router-dom';
 import { useLang } from '../lang';
 import T from '../components/T';
@@ -120,6 +121,9 @@ function useEntrance(root: React.RefObject<HTMLDivElement>) {
 export default function HomeHero() {
   const [lang, setLang] = useLang();
   const [helmet, setHelmet] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const closeMenu = useCallback(() => setMenu(false), []);
+  const openMenu = useCallback(() => { event('menu/open'); setMenu(true); }, []);
   const root = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -219,6 +223,7 @@ export default function HomeHero() {
 
       <header className="h-head-bar">
         <Link to="/" className="h-logo" aria-label="Jacky Yao, home"><span className="h-disc" aria-hidden="true" /><span>Jacky Yao</span></Link>
+        <MenuButton open={menu} onClick={openMenu} className="on-hero" />
       </header>
 
       <div className="h-copy">
@@ -242,7 +247,8 @@ export default function HomeHero() {
       <div className="h-dot" ref={dot} aria-hidden="true" />
       <div className="h-ring" ref={ring} aria-hidden="true" />
     </div>
-    <Explore lang={lang} setLang={setLang} />
+    <Explore lang={lang} setLang={setLang} onMenu={openMenu} menuOpen={menu} />
+    <Menu open={menu} onClose={closeMenu} lang={lang} setLang={setLang} />
     </>
   );
 }

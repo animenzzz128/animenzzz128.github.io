@@ -4,6 +4,7 @@ import T from '../components/T';
 import type { Bi, Lang } from '../lang';
 import { GAMES, PROJECTS, href, srcSet, type Project } from '../projects';
 import { event } from '../analytics';
+import { MenuButton } from './Menu';
 import './explore.css';
 
 const EMAIL = 'jacky.yao@yale.edu';
@@ -73,7 +74,7 @@ const XP: { when: Bi; org: Bi; role: Bi; line: Bi }[] = [
     line: { en: 'Before Yale: Master of Management, UBC (2026); B.A. Economics, Duke (2025), GPA 3.807.', zh: '此前：UBC 管理学硕士（2026）；杜克大学经济学学士（2025），GPA 3.807。' } },
 ];
 
-export default function Explore({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
+export default function Explore({ lang, setLang, onMenu, menuOpen }: { lang: Lang; setLang: (l: Lang) => void; onMenu: () => void; menuOpen: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const [pinned, setPinned] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -102,6 +103,7 @@ export default function Explore({ lang, setLang }: { lang: Lang; setLang: (l: La
           <a href="#x-contact"><T en="Contact" zh="联系" /></a>
         </div>
         <button type="button" className="x-lang" onClick={() => { const l = lang === 'en' ? 'zh' : 'en'; event(`lang/${l}`); setLang(l); }}>{lang === 'en' ? '中文' : 'EN'}</button>
+        <MenuButton open={menuOpen} onClick={onMenu} className="in-bar" />
       </nav>
 
       <section className="x-sec x-intro" aria-label="Introduction">
