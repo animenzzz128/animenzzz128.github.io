@@ -603,6 +603,8 @@ h1 { text-shadow: 0 0 18px rgba(170, 210, 255, .35); }
 .pcard-stats li, .tl-stage { background: rgba(255,140,60,.08); box-shadow: none; border: 1px solid rgba(255,179,107,.35); color: #ffd2a8; border-radius: 999px; }
 .flow > div:last-child { background: linear-gradient(120deg, #2f6bff, #8a4dff); color: #fff; border-color: transparent; }
 .contact { position: relative; overflow: hidden; background: radial-gradient(120% 140% at 50% 140%, rgba(224,122,42,.55), rgba(91,36,16,.35) 45%, transparent 70%), #050a1c; color: #fff; border-top: 1px solid rgba(255,255,255,.08); }
+/* The old gallery's oak-floor strip above the contact block does not belong in the night sky. */
+.contact::before { content: none; }
 .contact h2 { color: #fff; font-style: italic; font-weight: 900; text-shadow: 0 0 14px rgba(255,255,255,.6), 0 0 40px rgba(60,120,255,.7); }
 :root[data-lang="zh"] .contact h2 { font-style: normal; }
 .contact .hl { background: none; color: #fff; }
