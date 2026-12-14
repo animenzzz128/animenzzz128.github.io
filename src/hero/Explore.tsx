@@ -108,11 +108,6 @@ export default function Explore({ lang, setLang }: { lang: Lang; setLang: (l: La
         <p className="x-eyebrow" data-rise>Jiaqi (Jacky) Yao · 姚嘉骐</p>
         <h2 className="x-big" data-rise><T en={<>I turn messy problems into decisions you can <em>check</em>.</>} zh={<>我把复杂的问题，变成<em>可以被核验</em>的决策。</>} /></h2>
         <p className="x-lede" data-rise><T en="Strategy and analytics background at TikTok Shop, Deloitte and IQVIA; now building AI products, each shipped with a measured eval. Yale SOM, Class of 2027." zh="在 TikTok Shop、德勤、IQVIA 做过策略与数据分析；现在做 AI 产品，每个上线的产品都带评测数据。耶鲁管理学院 2027 届。" /></p>
-        <div className="x-nums" data-rise>
-          <div><b>+1.5pp</b><span><T en="GMV penetration, TikTok Shop SEA" zh="TikTok Shop 东南亚 GMV 渗透率" /></span></div>
-          <div><b>5,000+</b><span><T en="merchants & creators, 6 markets" zh="商家与达人，覆盖六国" /></span></div>
-          <div><b>−60%</b><span><T en="critical AI hallucinations, TouTouLe" zh="投投乐关键字段 AI 幻觉" /></span></div>
-        </div>
         <div className="x-orgs" data-rise aria-label="Organizations">
           {['Yale SOM', 'TikTok Shop', 'Deloitte', 'IQVIA', 'Duke', 'UBC', 'Peking University'].map((o) => <span key={o}>{o}</span>)}
         </div>

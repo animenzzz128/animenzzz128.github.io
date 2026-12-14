@@ -33,6 +33,27 @@ function useHeadFollow(video: React.RefObject<HTMLVideoElement>, frame: React.Re
       last = performance.now();
     };
     window.addEventListener('pointermove', move, { passive: true });
+    // Phones: tilting the phone left and right turns the head. Sideways tilt is gamma held upright and beta on its side.
+    const tilt = (e: DeviceOrientationEvent) => {
+      if (e.gamma == null || e.beta == null || !v.duration) return;
+      const a = (screen.orientation?.angle ?? (window as Window & { orientation?: number }).orientation ?? 0) as number;
+      const side = a === 90 ? e.beta : a === 270 || a === -90 ? -e.beta : a === 180 ? -e.gamma : e.gamma;
+      target = Math.min(1, Math.max(0, (side + 22) / 44)) * v.duration;
+      last = performance.now();
+    };
+    // iOS asks for permission, and only from a tap; the first tap anywhere on the hero asks once.
+    type DOE = typeof DeviceOrientationEvent & { requestPermission?: () => Promise<string> };
+    const DO = (window as Window & { DeviceOrientationEvent?: DOE }).DeviceOrientationEvent;
+    let asked = false;
+    const ask = () => {
+      if (asked) return; asked = true;
+      DO?.requestPermission?.().catch(() => undefined);
+    };
+    // Listen from the start: Android sends events without asking, and iOS starts sending them once allowed.
+    if (matchMedia('(pointer: coarse)').matches && DO) {
+      window.addEventListener('deviceorientation', tilt);
+      if (typeof DO.requestPermission === 'function') f.closest('.hero-stage')?.addEventListener('touchend', ask, { passive: true });
+    }
     const tick = (now: number) => {
       const d = v.duration;
       if (d) {
@@ -48,6 +69,7 @@ function useHeadFollow(video: React.RefObject<HTMLVideoElement>, frame: React.Re
     return () => {
       gone = true; cancelAnimationFrame(raf);
       window.removeEventListener('pointermove', move); v.removeEventListener('seeked', onSeeked);
+      window.removeEventListener('deviceorientation', tilt); f.closest('.hero-stage')?.removeEventListener('touchend', ask);
       if (url) URL.revokeObjectURL(url);
     };
   }, [video, frame]);

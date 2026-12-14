@@ -2,7 +2,11 @@
    the viewport. Scoped to .hero-stage so the inner pages keep their own styles. */
 html.hero-on, html.hero-on body { background: #02040D; }
 html.hero-on { scroll-behavior: smooth; }
-html.hero-on { --u: max(100vw / 1440, 100vh / 810); }
+/* The content panel below overlaps the hero's bottom edge by --peek; the frame fills the part above it.
+   --u is set by height, so on screens wider than 16:9 the whole frame stays in view (the plate's sides fade into
+   the page colour) instead of being cropped at the top and bottom. Taller screens crop the sides. */
+html.hero-on { --peek: 36px; --vh: 100vh; --hh: calc(var(--vh) - var(--peek)); --u: calc(var(--hh) / 810); }
+@supports (height: 100svh) { html.hero-on { --vh: 100svh; } }
 .hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; z-index: 0; background: #02040D; color: #fff;
   font-family: 'Urbanist', 'Noto Sans SC', 'PingFang SC', sans-serif; font-weight: 600; -webkit-font-smoothing: antialiased; }
 .hero-stage * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -17,7 +21,7 @@ html.hero-cursor .hero-stage, html.hero-cursor .hero-stage * { cursor: none; }
 
 /* No transform on the frame, so position: fixed children still pin to the screen on phones. */
 .h-frame { position: absolute; width: calc(1440 * var(--u)); height: calc(810 * var(--u));
-  left: calc(50% - 720 * var(--u)); top: calc(50% - 405 * var(--u)); }
+  left: calc(50% - 720 * var(--u)); top: 0; }
 .h-scene { position: absolute; --k: calc(var(--u) * var(--scene, .78));
   /* The plate is drawn slightly smaller than the frame, anchored to the bottom, so the headline clears his hair.
      Its sides and top fade into the page colour. Positions below are in plate units (1440×810 plate). */
@@ -54,7 +58,7 @@ html.hero-cursor .hero-stage, html.hero-cursor .hero-stage * { cursor: none; }
 .hero-stage .h-push.lit .h-push-tip { opacity: .55; }
 
 /* Enter cue: desktop "scroll to enter" with a bouncing arrow; phones get a swipe hint that fades out. */
-.hero-stage .h-enter { position: absolute; right: max(20px, calc(50% - 720 * var(--u) + 55 * var(--u))); bottom: max(56px, calc(50% - 405 * var(--u) + 88 * var(--u))); z-index: 5;
+.hero-stage .h-enter { position: absolute; right: max(20px, calc(50% - 720 * var(--u) + 55 * var(--u))); bottom: calc(var(--peek) + max(20px, 88 * var(--u))); z-index: 5;
   display: none; flex-direction: row; align-items: center; gap: 14px; color: #CDD2E6 !important; font-weight: 700; font-size: 12px; letter-spacing: .28em; text-transform: uppercase;
   animation: cue-in .8s 2s both; }
 .h-enter-arrow { width: 34px; height: 52px; border-radius: 20px; border: 1.5px solid rgba(255,255,255,.55); position: relative; }
@@ -62,7 +66,7 @@ html.hero-cursor .hero-stage, html.hero-cursor .hero-stage * { cursor: none; }
 .hero-stage .h-enter:hover .h-enter-arrow { border-color: #fff; box-shadow: 0 0 18px rgba(120,170,255,.6); }
 @keyframes wheel { 0% { opacity: 0; translate: 0 -4px; } 30% { opacity: 1; } 70% { opacity: 1; translate: 0 14px; } 100% { opacity: 0; translate: 0 18px; } }
 @keyframes cue-in { from { opacity: 0; translate: 0 10px; } }
-.h-swipe { position: absolute; left: 50%; translate: -50% 0; bottom: 130px; z-index: 5; display: none; align-items: center; gap: 10px;
+.h-swipe { position: absolute; left: 50%; translate: -50% 0; bottom: calc(var(--peek) + 110px); z-index: 5; display: none; align-items: center; gap: 10px;
   padding: 9px 16px; border-radius: 999px; background: rgba(2,4,13,.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255,255,255,.16); font-weight: 700; font-size: 13px; letter-spacing: .12em; color: #fff; white-space: nowrap; pointer-events: none;
   animation: swipe-life 6s 1.8s both; }
@@ -77,103 +81,44 @@ html.hero-cursor .hero-stage, html.hero-cursor .hero-stage * { cursor: none; }
 /* Header, copy and captions are placed in frame units, relative to the frame's corner on the screen. */
 .h-head-bar { position: absolute; inset: 0; pointer-events: none; }
 .h-logo { pointer-events: auto; position: absolute; }
-.h-logo { left: max(20px, calc(50% - 720 * var(--u) + 55 * var(--u))); top: max(20px, calc(50% - 405 * var(--u) + 54 * var(--u)));
-  display: flex; align-items: center; gap: calc(12 * var(--u)); font-size: calc(29.5 * var(--u)); font-weight: 600; line-height: 1; }
-.h-disc { width: calc(35 * var(--u)); height: calc(35 * var(--u)); border-radius: 50%; flex: none;
-  background: conic-gradient(from 200deg, #3ee6ff, #2f6bff, #8a4dff, #ff5fb8, #3ee6ff); }
-.h-copy { opacity: calc(1 - var(--leave, 0) * .85); }
-.h-frame { scale: calc(1 + var(--leave, 0) * .08); transform-origin: 50% 70%; }
-.h-copy { translate: 0 calc(var(--leave, 0) * -60px); }
-
-/* No transform on the frame, so position: fixed children still pin to the screen on phones. */
-.h-frame { position: absolute; width: calc(1440 * var(--u)); height: calc(810 * var(--u));
-  left: calc(50% - 720 * var(--u)); top: calc(50% - 405 * var(--u)); }
-.h-scene { position: absolute; --k: calc(var(--u) * var(--scene, .78));
-  /* The plate is drawn slightly smaller than the frame, anchored to the bottom, so the headline clears his hair.
-     Its sides and top fade into the page colour. Positions below are in plate units (1440×810 plate). */
-  width: calc(1440 * var(--k)); height: calc(810 * var(--k));
-  left: calc(720 * var(--u) - 720 * var(--k)); top: calc(810 * var(--u) - 810 * var(--k)); }
-.h-plate { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 16%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 16%);
-  mask-composite: intersect; }
-.h-head { position: absolute; left: calc(427.5 * var(--k)); top: calc(56.25 * var(--k)); width: calc(585 * var(--k)); height: calc(573.75 * var(--k));
-  object-fit: fill; opacity: 0; transition: opacity .6s;
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 82%, transparent 100%);
-  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 82%, transparent 100%); }
-.h-head.on { opacity: 1; }
-.h-helmet { position: absolute; left: calc(400 * var(--k)); top: calc(40 * var(--k)); width: calc(640 * var(--k)); height: calc(640 * var(--k));
-  mix-blend-mode: screen; opacity: 0; pointer-events: none;
-  /* The dome's own metal ring fades out so the glass tucks behind the suit's collar ring. */
-  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 80%); mask-image: linear-gradient(to bottom, #000 70%, transparent 80%); }
-
-.hero-stage .h-push { position: absolute; left: calc(670 * var(--k)); top: calc(695 * var(--k)); width: calc(100 * var(--k)); height: calc(100 * var(--k));
-  border-radius: 50%; background: transparent; transition: box-shadow .35s, background .15s; }
-.hero-stage .h-push:hover { box-shadow: 0 0 calc(26 * var(--k)) calc(2 * var(--k)) rgba(255, 70, 60, .55); }
-/* Pressed: the printed button darkens as if pushed in. */
-.hero-stage .h-push:active, .hero-stage .h-push.pressing { background: radial-gradient(circle at 50% 58%, rgba(0,0,0,.38), rgba(0,0,0,.18) 60%, transparent 72%); }
-.hero-stage .h-push.lit { box-shadow: 0 0 calc(34 * var(--k)) calc(8 * var(--k)) rgba(255, 50, 40, .7), inset 0 0 calc(18 * var(--k)) rgba(255, 140, 120, .55); }
-/* A small floating label beside the button, pointing at it. */
-.h-push-tip { position: absolute; left: 112%; top: 50%; translate: 0 -50%; white-space: nowrap; pointer-events: none;
-  font-weight: 700; font-size: max(11px, calc(14 * var(--k))); letter-spacing: .22em; color: #fff;
-  padding: .35em .8em .35em 1.4em; border-radius: 999px; background: rgba(2,4,13,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  border: 1px solid rgba(255,255,255,.18); animation: tip-bob 2.4s ease-in-out infinite; }
-.h-push-tip::before { content: ""; position: absolute; left: .55em; top: 50%; width: .45em; height: .45em; margin-top: -.225em; border-radius: 50%; background: #ff4a3d; box-shadow: 0 0 8px #ff4a3d; }
-@keyframes tip-bob { 50% { translate: 6px -50%; } }
-.hero-stage .h-push.lit .h-push-tip { opacity: .55; }
-
-/* Enter cue: desktop "scroll to enter" with a bouncing arrow; phones get a swipe hint that fades out. */
-.hero-stage .h-enter { position: absolute; right: max(20px, calc(50% - 720 * var(--u) + 55 * var(--u))); bottom: max(56px, calc(50% - 405 * var(--u) + 88 * var(--u))); z-index: 5;
-  display: none; flex-direction: row; align-items: center; gap: 14px; color: #CDD2E6 !important; font-weight: 700; font-size: 12px; letter-spacing: .28em; text-transform: uppercase;
-  animation: cue-in .8s 2s both; }
-.h-enter-arrow { width: 34px; height: 52px; border-radius: 20px; border: 1.5px solid rgba(255,255,255,.55); position: relative; }
-.h-enter-arrow i { position: absolute; left: 50%; top: 10px; width: 4px; height: 9px; margin-left: -2px; border-radius: 2px; background: #fff; animation: wheel 1.6s ease-in-out infinite; }
-.hero-stage .h-enter:hover .h-enter-arrow { border-color: #fff; box-shadow: 0 0 18px rgba(120,170,255,.6); }
-@keyframes wheel { 0% { opacity: 0; translate: 0 -4px; } 30% { opacity: 1; } 70% { opacity: 1; translate: 0 14px; } 100% { opacity: 0; translate: 0 18px; } }
-@keyframes cue-in { from { opacity: 0; translate: 0 10px; } }
-.h-swipe { position: absolute; left: 50%; translate: -50% 0; bottom: 130px; z-index: 5; display: none; align-items: center; gap: 10px;
-  padding: 9px 16px; border-radius: 999px; background: rgba(2,4,13,.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255,255,255,.16); font-weight: 700; font-size: 13px; letter-spacing: .12em; color: #fff; white-space: nowrap; pointer-events: none;
-  animation: swipe-life 6s 1.8s both; }
-.h-swipe-dot { width: 28px; height: 10px; position: relative; }
-.h-swipe-dot::before { content: ""; position: absolute; top: 0; left: 0; width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px #9fd3ff; animation: swipe-dot 1.2s ease-in-out infinite alternate; }
-@keyframes swipe-dot { to { left: 18px; } }
-@keyframes swipe-life { 0% { opacity: 0; translate: -50% 10px; } 10%, 75% { opacity: 1; translate: -50% 0; } 100% { opacity: 0; translate: -50% 0; } }
-@media (pointer: fine) { .hero-stage .h-enter { display: flex; } }
-@media (pointer: coarse) { .h-swipe { display: inline-flex; } }
-@media (prefers-reduced-motion: reduce) { .h-enter-arrow i, .h-swipe-dot::before, .h-push-tip { animation: none; } .h-swipe { animation: none; opacity: 1; } }
-
-/* Header, copy and captions are placed in frame units, relative to the frame's corner on the screen. */
-.h-head-bar { position: absolute; inset: 0; pointer-events: none; }
-.h-logo { pointer-events: auto; position: absolute; }
-.h-logo { left: max(20px, calc(50% - 720 * var(--u) + 55 * var(--u))); top: max(20px, calc(50% - 405 * var(--u) + 54 * var(--u)));
-  display: flex; align-items: center; gap: calc(12 * var(--u)); font-size: calc(29.5 * var(--u)); font-weight: 600; line-height: 1; }
-.h-disc { width: calc(35 * var(--u)); height: calc(35 * var(--u)); border-radius: 50%; flex: none;
+.h-logo { left: max(20px, calc(50% - 720 * var(--u) + 55 * var(--u))); top: max(20px, calc(54 * var(--u)));
+  display: flex; align-items: center; gap: calc(12 * var(--u)); font-size: max(16px, calc(29.5 * var(--u))); font-weight: 600; line-height: 1; }
+.h-disc { width: max(20px, calc(35 * var(--u))); height: max(20px, calc(35 * var(--u))); border-radius: 50%; flex: none;
   background: conic-gradient(from 200deg, #3ee6ff, #2f6bff, #8a4dff, #ff5fb8, #3ee6ff); }
 
-.h-copy { position: absolute; left: 0; right: 0; top: calc(50% - 405 * var(--u) + 84 * var(--u)); text-align: center; pointer-events: none; }
-.h-eyebrow { font-weight: 700; font-size: calc(18 * var(--u)); letter-spacing: .46em; color: #CDD2E6; padding-left: .46em; }
+.h-copy { position: absolute; left: 0; right: 0; top: calc(84 * var(--u)); text-align: center; pointer-events: none; }
+.h-eyebrow { font-weight: 700; font-size: max(11px, calc(18 * var(--u))); letter-spacing: .46em; color: #CDD2E6; padding-left: .46em; }
 .h-title { font-family: 'Archivo Variable', 'Archivo', sans-serif; font-style: italic; font-weight: 900; font-stretch: 94%;
   font-size: calc(100 * var(--u)); line-height: 1.05; letter-spacing: -.02em; color: #fff;
   text-shadow: 0 0 calc(14 * var(--u)) rgba(255,255,255,.85), 0 0 calc(34 * var(--u)) rgba(170,210,255,.8), 0 0 calc(70 * var(--u)) rgba(60,120,255,.85); }
-.h-sub { margin-top: calc(9 * var(--u)) !important; font-size: calc(23 * var(--u)); color: #CDD2E6; }
-.h-cap { text-shadow: 0 1px 6px rgba(0,0,0,.6); position: absolute; bottom: max(18px, calc(50% - 405 * var(--u) + 50 * var(--u))); font-weight: 700; font-size: calc(12.2 * var(--u)); letter-spacing: .04em; }
+.h-sub { margin-top: calc(9 * var(--u)) !important; font-size: max(13px, calc(23 * var(--u))); color: #CDD2E6; }
+.h-cap { text-shadow: 0 1px 6px rgba(0,0,0,.6); position: absolute; bottom: calc(var(--peek) + max(14px, 50 * var(--u))); font-weight: 700; font-size: max(11px, calc(12.2 * var(--u))); letter-spacing: .04em; }
 .h-cap.left { left: max(20px, calc(50% - 720 * var(--u) + 55 * var(--u))); }
 .h-cap.right { right: max(20px, calc(50% - 720 * var(--u) + 55 * var(--u))); }
 a.h-cap:hover { opacity: .75; }
 
 /* Phones: the frame still covers the screen; header, copy and captions pin to the screen instead. */
-@media (max-width: 820px) {
+@media (max-width: 820px), (max-aspect-ratio: 3/4) {
   .h-logo { position: absolute; left: 20px; top: 20px; font-size: 20px; gap: 9px; }
   .h-disc { width: 26px; height: 26px; }
   .h-copy { position: absolute; top: 92px; padding: 0 20px; }
   .h-eyebrow { font-size: 14px; }
   .h-title { font-size: clamp(40px, 15vw, 64px); text-shadow: 0 0 10px rgba(255,255,255,.85), 0 0 24px rgba(170,210,255,.8), 0 0 48px rgba(60,120,255,.85); }
   .h-sub { font-size: 16px; margin-top: 8px !important; }
-  .h-cap { position: absolute; bottom: 18px; font-size: 12px; }
+  .h-cap { position: absolute; bottom: calc(var(--peek) + 14px); font-size: 12px; }
   .h-cap.left { left: 20px; } .h-cap.right { right: 20px; left: auto; }
 }
+
+/* Phones on their side: the copy moves to the empty left of the scene so it clears his head. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .h-copy { left: max(24px, env(safe-area-inset-left, 0px)); right: auto; top: 50%; transform: translateY(-60%); width: 30%; text-align: left; }
+  .h-eyebrow { padding-left: 0; }
+  .h-title { font-size: clamp(36px, 7vw, 64px); }
+  .h-sub { font-size: 13px; }
+  .h-swipe { bottom: auto; top: 16px; }
+}
+/* The smallest phones have no room for the captions beside the button; both are also in the content below. */
+@media (max-width: 360px) { .h-cap { display: none; } }
 
 .h-dot, .h-ring { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 100; display: none; }
 html.hero-cursor.hero-cursor-in .h-dot, html.hero-cursor.hero-cursor-in .h-ring { display: block; }

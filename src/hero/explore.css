@@ -38,12 +38,6 @@
 :root[data-lang="zh"] .x-big { font-family: 'Noto Sans SC', sans-serif; font-style: normal; max-width: 14em; letter-spacing: 0; line-height: 1.25; font-size: clamp(30px, 5vw, 64px); }
 .x-big em { font-style: inherit; color: #fff; text-shadow: 0 0 14px rgba(255,255,255,.8), 0 0 34px rgba(170,210,255,.8), 0 0 70px rgba(60,120,255,.85); }
 .x-lede { color: #CDD2E6; font-size: clamp(16px, 1.6vw, 20px); line-height: 1.6; max-width: 46em; margin: 26px auto 0; }
-.x-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 900px; margin: 48px auto 0; }
-.x-nums div { padding: 22px 18px; border-radius: 22px; background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.1); display: grid; gap: 6px; }
-.x-nums b { font-family: 'Archivo Variable', sans-serif; font-style: italic; font-weight: 900; font-size: clamp(30px, 4vw, 48px); line-height: 1;
-  background: linear-gradient(180deg, #fff, #ffb36b); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.x-nums span { color: #CDD2E6; font-size: 14px; line-height: 1.4; }
-@media (max-width: 640px) { .x-nums { grid-template-columns: 1fr; } }
 .x-orgs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 30px; margin-top: 40px; color: rgba(205,210,230,.7); font-weight: 700; letter-spacing: .06em; }
 
 .x-head { margin-bottom: 38px; }
