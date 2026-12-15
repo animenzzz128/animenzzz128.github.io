@@ -5,10 +5,11 @@ import type { Bi, Lang } from '../lang';
 import { event } from '../analytics';
 
 const SECTIONS: { id: string; n: string; label: Bi }[] = [
-  { id: 'x-projects', n: '01', label: { en: 'Projects', zh: '项目' } },
-  { id: 'x-games', n: '02', label: { en: 'Games', zh: '游戏' } },
-  { id: 'x-xp', n: '03', label: { en: 'Experience', zh: '经历' } },
-  { id: 'x-contact', n: '04', label: { en: 'Contact', zh: '联系' } },
+  { id: 'x-projects', n: '01', label: { en: 'Selected work', zh: '精选案例' } },
+  { id: 'x-xp', n: '02', label: { en: 'Experience', zh: '经历' } },
+  { id: 'x-games', n: '03', label: { en: 'More work', zh: '更多作品' } },
+  { id: 'x-notes', n: '04', label: { en: 'Notes', zh: '产品笔记' } },
+  { id: 'x-contact', n: '05', label: { en: 'Contact', zh: '联系' } },
 ];
 const PAGES: { to: string; label: Bi }[] = [
   { to: '/experience', label: { en: 'Full experience & skills', zh: '完整经历与技能' } },
@@ -65,8 +66,8 @@ export default function Menu({ open, onClose, lang, setLang }: { open: boolean; 
         </div>
       </div>
       <div className="m-foot" style={{ transitionDelay: open ? '.36s' : '0s' }}>
-        <span className="en"><a className="x-btn glow" href="/resume/Jiaqi_Yao_Resume_EN.pdf" target="_blank" rel="noopener" onClick={() => event('resume/en@menu')}>Résumé (PDF) ↗</a></span>
-        <span className="zh"><a className="x-btn glow" href="/resume/Jiaqi_Yao_Resume_CN.pdf" target="_blank" rel="noopener" onClick={() => event('resume/zh@menu')}>简历 PDF ↗</a></span>
+        <span className="en"><a className="x-btn glow" href="/resume/Jiaqi_Yao_Resume_EN.pdf" target="_blank" rel="noopener">Résumé (PDF) ↗</a></span>
+        <span className="zh"><a className="x-btn glow" href="/resume/Jiaqi_Yao_Resume_CN.pdf" target="_blank" rel="noopener">简历 PDF ↗</a></span>
         <div className="m-lang" role="group" aria-label="Language">
           <button type="button" aria-pressed={lang === 'en'} onClick={() => { if (lang !== 'en') event('lang/en'); setLang('en'); }}>EN</button>
           <button type="button" aria-pressed={lang === 'zh'} onClick={() => { if (lang !== 'zh') event('lang/zh'); setLang('zh'); }}>中文</button>

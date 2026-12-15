@@ -14,7 +14,7 @@ export default function Compass() {
       <article className="case" id="compass">
         <div className="case-meta">
           <strong>择校罗盘 Admit Compass</strong>
-          <span><T en="Team of five" zh="5 人团队" /></span>
+          <span><T en="Five-person course team" zh="5 人课程团队" /></span>
           <span><T en="Nov 2026 – present · three sprints shipped" zh="2026.11 至今 · 已交付三个 Sprint" /></span>
           <span>Django · PostgreSQL + pgvector · OpenRouter · Render · GitHub Actions</span>
         </div>
@@ -22,18 +22,22 @@ export default function Compass() {
           <div>
             <h1><T en="College numbers you can trace to their source" zh="选校的每个数字，都查得到出处" /></h1>
             <p className="case-sub"><T
-              en="College research is scattered across rankings, forums and school websites, and a general AI chat will state figures nobody can check. Admit Compass is built on the U.S. Department of Education's College Scorecard: 2,462 bachelor's-granting schools and 67,992 federal fields of study. The AI only understands the question and phrases the answer; schools and figures come from the database."
-              zh="选校信息散在排名、论坛和各校官网里，直接问 AI 又常常得到编出来的数字。Admit Compass 用美国教育部 College Scorecard 的数据做底：2,462 所授予学士学位的学校、67,992 条联邦专业记录。AI 只负责听懂问题和组织语言，学校和数字都来自数据库。" /></p>
+              en="Compare 2,462 US colleges and explore 67,992 fields-of-study records. Ask a question in plain language and follow each number back to the Department of Education’s College Scorecard."
+              zh="对比 2,462 所美国大学的费用和毕业率，查阅 67,992 条专业记录。学生用日常语言提问，可以顺着回答中的引用核对美国教育部的 College Scorecard 数据。" /></p>
+          </div>
+          <Brief items={[
+            { label: { en: 'My role', zh: '我的职责' }, text: { en: 'I led Ask AI design and evaluation on a five-person team and built our delivery pipeline. A teammate reviewed each change before it shipped.', zh: '在五人团队里，我主导 AI 问答设计与评测，负责项目框架和交付流程。每次合并都要经过队友评审。' } },
+            { label: { en: 'Design choice', zh: '关键取舍' }, text: { en: 'The server retrieves figures and validates citations. Hybrid retrieval is off by default pending a comparison with keyword search.', zh: '由服务器取数并核对引用。混合检索已经实现，但还缺少与关键词检索的质量对照，暂未默认开启。' } },
+            { label: { en: 'Evaluation', zh: '评测结果' }, text: { en: 'After fixes, Ask AI passed 42 of 43 checks across 17 questions. The first run had 45 checks, so the percentages are not directly comparable.', zh: '17 道真实模型问答题，修复后通过 42/43 项检查。首轮有 45 项检查，两轮通过率不宜直接比较。' } },
+          ]} />
+          <div className="links">
+            <a className="btn primary" href="https://noble-shape-staging.onrender.com" target="_blank" rel="noopener"><T en="Try Admit Compass" zh="体验择校罗盘" /> ↗</a>
+            <span className="caption"><T en="The demo may take time to start. See the actual screens below." zh="演示站启动可能需要等待，下方可直接查看产品截图。" /></span>
           </div>
           <figure className="shot">
             <img src="/img/compass.jpg" srcSet="/img/compass-960.jpg 960w, /img/compass.jpg 1920w" sizes="(max-width: 720px) 100vw, 880px" width="1920" height="960" alt="Admit Compass compare page: Yale, UCLA and Williams drawn on one five-axis chart for admission, earnings, graduation, size and cost" />
             <figcaption><T en="The compare page: three schools on one chart, drawn from their own federal figures." zh="对比页：三所学校画在同一张图上，数据来自各自的联邦数据。" /></figcaption>
           </figure>
-          <Brief items={[
-            { label: { en: 'What:', zh: '做了什么：' }, text: { en: 'A college search site: describe what you want in one sentence (English or Chinese), find similar schools, save, rank and compare a shortlist, and ask questions in Ask AI, where every answer carries citations.', zh: '一个选校网站：用一句话（中英文都行）搜学校，找相似学校，收藏、排序、并排对比，并向 Ask AI 提问，每个答案都带引用。' } },
-            { label: { en: 'Key decision:', zh: '关键决定：' }, text: { en: 'The model never touches the facts. Schools, figures and IDs are fetched from the database by the server; the model only understands the question and phrases the answer, and the server then checks its citations and numbers.', zh: '模型不碰事实。学校、数字、ID 都由服务器从数据库取；模型只理解问题、组织语言，输出的引用和数字再由服务器核对一遍。' } },
-            { label: { en: 'Result:', zh: '结果：' }, text: { en: 'With the real model, the Ask AI set went from 87% to 98% (17 questions), one-sentence search from 0.70 to 0.85 (20 sentences) and web search scored 6 of 6; median Ask AI response 2.3 s. Three sprints are merged, with about 490 automated tests.', zh: '真实模型评测里，问答集从 87% 提到 98%（17 题），一句话搜索从 0.70 提到 0.85（20 句），联网搜索 6/6；问答响应时间中位数 2.3 秒。三个 Sprint 的功能都已合并，约 490 项自动化测试。' } },
-          ]} />
           <dl className="prm">
             <div><dt><T en="Problem" zh="问题" /></dt><dd><T en="Students ask things like “which of these two is cheaper” or “which school on my list has the highest graduation rate”. A general AI answers with confident figures that cannot be checked, and choosing a college is a costly decision to get wrong." zh="学生想问的是“这两所哪个便宜”“我收藏的学校里哪个毕业率最高”。通用 AI 会给出看起来很确定的数字，却没法核对；选校是高代价决定，错一个数字就可能错一个选择。" /></dd></div>
             <div><dt><T en="My role" zh="我的角色" /></dt><dd><T en="A team of five, split by module, with every pull request reviewed by a teammate. I owned the project skeleton and the delivery pipeline, and led the design and evaluation of Ask AI (RAG). Built with Claude Code." zh="5 人团队，按模块分工、PR 互审。我负责项目框架和交付流水线，并主导 AI 问答（RAG）的设计与评测；使用 Claude Code 辅助开发。" /></dd></div>
@@ -90,7 +94,7 @@ export default function Compass() {
               <table>
                 <thead><tr><th><T en="Check" zh="检查" /></th><th><T en="Result" zh="结果" /></th></tr></thead>
                 <tbody>
-                  <tr><td><T en="Ask AI evaluation, real model, 17 questions" zh="Ask AI 问答评测，真实模型，17 题" /></td><td className="win"><T en="First run 39 of 45 checks (87%); after fixes 42 of 43 (98%)" zh="首轮 39/45 项检查通过（87%），修复后 42/43（98%）" /></td></tr>
+                  <tr><td><T en="Ask AI evaluation, real model, 17 questions" zh="Ask AI 问答评测，真实模型，17 题" /></td><td className="win"><T en="First run 39/45 checks, after fixes 42/43. Check counts differ." zh="首轮通过 39/45 项检查，修复后为 42/43。两轮检查项总数不同。" /></td></tr>
                   <tr><td><T en="Ask AI shortlist evaluation, 4 questions" zh="Ask AI 收藏列表评测，4 题" /></td><td><T en="18 of 20 (90%); two questions were routed as “rank” instead of “max”, and the server-computed answer was still correct" zh="18/20（90%）；两题的问题类型判成“排序”而不是“最大值”，服务器算出的答案仍然正确" /></td></tr>
                   <tr><td><T en="One-sentence search evaluation, 20 sentences" zh="一句话搜索评测，20 句" /></td><td><T en="First run 0.70; after fixes 0.85 (17 of 20). The same sentence can pass on one run and fail on the next, which is why it is a score and not a unit test" zh="首轮 0.70，修复后 0.85（17/20）；同一句话在不同次运行里可能一过一不过，所以它是分数，不是单元测试" /></td></tr>
                   <tr><td><T en="Web search evaluation, 6 wishes" zh="联网搜索评测，6 题" /></td><td><T en="6 of 6" zh="6/6" /></td></tr>
@@ -118,7 +122,6 @@ export default function Compass() {
             { en: 'Speed up the college list page on staging.', zh: '解决 staging 上学校列表页偏慢的问题。' },
           ]} />
           <div className="links">
-            <a className="btn primary" href="https://noble-shape-staging.onrender.com" target="_blank" rel="noopener"><T en="Open the staging site" zh="打开 staging 站点" /> ↗</a>
             <a href="https://github.com/animenzzz128/project-five-guys" target="_blank" rel="noopener">GitHub ↗</a>
             <a href="https://github.com/animenzzz128/project-five-guys/blob/main/docs/mgt656/technical.md" target="_blank" rel="noopener"><T en="Technical notes" zh="技术文档" /> ↗</a>
           </div>

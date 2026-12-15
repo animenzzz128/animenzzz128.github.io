@@ -14,6 +14,7 @@ const Grandma = lazy(() => import('./pages/Grandma'));
 const Room = lazy(() => import('./pages/Room'));
 const Level0 = lazy(() => import('./pages/Level0'));
 const Spire = lazy(() => import('./pages/Spire'));
+const TikTok = lazy(() => import('./pages/TikTok'));
 const Experience = lazy(() => import('./pages/Experience'));
 const About = lazy(() => import('./pages/About'));
 const Notes = lazy(() => import('./pages/Notes'));
@@ -38,6 +39,7 @@ export default function App() {
         <Route path="games/level0" element={<Level0 />} />
         {/* Grandma moved to the games section; the old link (in the v4 portfolio PDF) still lands on it. */}
         <Route path="projects/grandma" element={<Navigate to="/games/grandma" replace />} />
+        <Route path="experience/tiktok" element={<TikTok />} />
         <Route path="experience" element={<Experience />} />
         <Route path="about" element={<About />} />
         <Route path="notes" element={<Notes />} />

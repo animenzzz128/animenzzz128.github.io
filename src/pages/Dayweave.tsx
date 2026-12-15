@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Brief, Reflection } from '../components/Brief';
 import ProjectPage from '../components/ProjectPage';
 
@@ -16,6 +17,16 @@ export default function Dayweave() {
             <h1><span className="en">An AI daily planner that proposes, and waits for your approval</span><span className="zh">只提建议、等你批准才动手的 AI 日程助手</span></h1>
             <p className="case-sub"><span className="en">Most AI assistants act first and explain later. Dayweave turns coursework, calendar and inbox evidence into a daily plan you can review, and keeps what a source says, what the assistant recommends and what you approve visibly separate.</span><span className="zh">多数 AI 助手先动手、后解释。Dayweave 把课程、日历和邮件里的信息整理成一份可以审阅的每日计划，并始终把“来源说了什么”“助手建议什么”“你批准了什么”分开展示。</span></p>
           </div>
+          <Brief items={[
+            { label: { en: 'What:', zh: '做了什么：' }, text: { en: 'A bilingual planner for graduate students, with cited daily briefs, assignment breakdowns and natural-language scheduling proposals.', zh: '一个面向研究生的中英双语日程助手，提供带引用的每日简报、作业拆解和自然语言排程提议。' } },
+            { label: { en: 'Key decision:', zh: '关键决定：' }, text: { en: 'Rules decide what matters and when. The model only explains, breaks down or parses, every output is checked against its evidence, and nothing reaches the calendar without approval of an exact version.', zh: '重要性和时间由规则决定，模型只负责解释、拆解和理解指令；每条输出都要对照证据校验，未经批准的具体版本不会写进日历。' } },
+            { label: { en: 'Result:', zh: '结果：' }, text: { en: '21 synthetic cases, three runs each: 58/63 on first scoring and 61/63 after a validator fix, with the two remaining failures and the rule fallback kept on record. I use it on my own coursework, and daily use makes no paid model API calls.', zh: '21 个虚构场景各运行 3 次：首次评分 58/63，修复评分器后对同批输出复评 61/63；剩下的 2 个失败和规则回退都保留记录。我自己用它管理课业，日常使用不调用付费模型 API。' } },
+          ]} />
+          <div className="links">
+            <span className="zh"><a className="btn primary" href="/video/dayweave-demo-zh.mp4" target="_blank" rel="noopener">看 48 秒审批演示 ↗</a></span>
+            <span className="en"><a className="btn primary" href="/video/dayweave-demo-en.mp4" target="_blank" rel="noopener">Watch the 48s demo ↗</a></span>
+            <Link to="/notes/test-the-scorer"><span className="en">Three false failures</span><span className="zh">复盘评分器的三次误判</span> →</Link>
+          </div>
           <figure className="shot">
             <img src="/img/dayweave.jpg" srcSet="/img/dayweave-960.jpg 960w, /img/dayweave.jpg 1920w" sizes="(max-width: 720px) 100vw, 880px" width="1920" height="960" alt="Dayweave Today view: a timeline with calendar events and dashed AI-proposed focus blocks, a sourced daily brief and three priorities" />
             <figcaption><span className="en">The Today view in the public demo. Dashed blocks are AI proposals; they reach the calendar only after approval.</span><span className="zh">公开 Demo 的“今天”页面。虚线框是 AI 建议的时段，只有批准后才会写入日历。</span></figcaption>
@@ -25,11 +36,6 @@ export default function Dayweave() {
             <video className="zh" controls preload="none" playsInline poster="/img/dayweave-video-zh.jpg" width="1280" height="800" src="/video/dayweave-demo-zh.mp4" aria-label="48 秒 Dayweave Demo 演示：带引用的简报、数据源中断、排一天的计划并批准写入" />
             <figcaption><span className="en">A 48-second walkthrough of the public demo, on fictional data: the cited brief, a source outage, then planning a day and approving it.</span><span className="zh">公开 Demo 的 48 秒演示（虚构数据）：带引用的简报、数据源中断，再到排好一天并批准写入。</span></figcaption>
           </figure>
-          <Brief items={[
-            { label: { en: 'What:', zh: '做了什么：' }, text: { en: 'A bilingual planner for graduate students, with cited daily briefs, assignment breakdowns and natural-language scheduling proposals.', zh: '一个面向研究生的中英双语日程助手，提供带引用的每日简报、作业拆解和自然语言排程提议。' } },
-            { label: { en: 'Key decision:', zh: '关键决定：' }, text: { en: 'Rules decide what matters and when. The model only explains, breaks down or parses, every output is checked against its evidence, and nothing reaches the calendar without approval of an exact version.', zh: '重要性和时间由规则决定，模型只负责解释、拆解和理解指令；每条输出都要对照证据校验，未经批准的具体版本不会写进日历。' } },
-            { label: { en: 'Result:', zh: '结果：' }, text: { en: '21 synthetic cases, three runs each: 58/63 on first scoring and 61/63 after a validator fix, with the two remaining failures and the rule fallback kept on record. I use it on my own coursework, and daily use makes no paid model API calls.', zh: '21 个虚构场景各运行 3 次：首次评分 58/63，修复评分器后对同批输出复评 61/63；剩下的 2 个失败和规则回退都保留记录。我自己用它管理课业，日常使用不调用付费模型 API。' } },
-          ]} />
           <dl className="prm">
             <div><dt><span className="en">Problem</span><span className="zh">问题</span></dt><dd><span className="en">Deadlines and requirements were spread across Canvas, syllabi, calendar and email. General AI assistants summarize that well but get the details wrong, and a planner that writes to your calendar on its own is hard to trust.</span><span className="zh">截止日期和作业要求散落在 Canvas、课程大纲、日历和邮件里。通用 AI 助手擅长概括，却常在细节上出错；而一个会自己往日历里写东西的助手，很难让人放心。</span></dd></div>
             <div><dt><span className="en">My role</span><span className="zh">我的角色</span></dt><dd><span className="en">Product, UX and AI-assisted development: roadmap, data contract, decision log, evaluation set, tests and releases.</span><span className="zh">负责产品、交互及 AI 辅助开发：路线图、数据契约、决策日志、评测集、测试和版本发布。</span></dd></div>

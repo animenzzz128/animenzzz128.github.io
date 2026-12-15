@@ -33,7 +33,7 @@ function SecHead({ n, label, title }: { n: string; label: Bi; title: Bi }) {
   );
 }
 
-function Card({ p, i }: { p: Project; i: number }) {
+function Card({ p, i, lang }: { p: Project; i: number; lang: Lang }) {
   const ref = useRef<HTMLElement>(null);
   // A gentle tilt toward the pointer, and a light that follows it across the glass.
   function move(e: React.PointerEvent) {
@@ -48,17 +48,55 @@ function Card({ p, i }: { p: Project; i: number }) {
     <article ref={ref} className="x-card" data-rise style={{ transitionDelay: `${(i % 3) * 0.08}s` }} onPointerMove={move} onPointerLeave={leave}>
       <Link to={href(p)} className="x-shot" tabIndex={-1} aria-hidden="true">
         <img src={p.image} srcSet={srcSet(p)} sizes="(max-width: 760px) 92vw, 560px" alt="" loading="lazy" />
-        {p.demo && <span className="x-live"><i />{p.kind === 'game' ? <T en="Playable" zh="可试玩" /> : <T en="Live" zh="已上线" />}</span>}
+        {p.demo && <span className="x-live"><i />{p.kind === 'game' ? <T en="Playable" zh="可试玩" /> : p.id === 'toutoule' ? <T en="Saved examples" zh="样例回放" /> : <T en="Demo" zh="演示" />}</span>}
       </Link>
       <div className="x-body">
         <h3><Link to={href(p)}>{p.name}</Link></h3>
         <p className="x-tag"><T {...p.tagline} /></p>
         <ul className="x-stats">{p.stats.map((s, k) => <li key={k}><T {...s} /></li>)}</ul>
         <div className="x-btns">
-          {p.demo && <a className="x-btn glow" href={p.demo} target="_blank" rel="noopener" onClick={() => event(`demo/${p.id}@home`)}>{p.kind === 'game' ? <T en="Play" zh="试玩" /> : <T en="Live demo" zh="在线体验" />} ↗</a>}
-          <Link className="x-btn" to={href(p)}><T en="Case study" zh="项目详情" /> →</Link>
+          <Link className="x-btn glow" to={href(p)}>{p.id === 'toutoule' ? <T en="See the trade-off" zh="看评测取舍" /> : <T en="Case study" zh="项目详情" />} →</Link>
+          {p.id === 'dayweave'
+            ? <a className="x-btn" href={`/video/dayweave-demo-${lang}.mp4`} target="_blank" rel="noopener"><T en="48s video" zh="48 秒演示" /> ↗</a>
+            : p.demo && <a className="x-btn" href={p.id === 'grandma' && lang === 'zh' ? p.demo + '/?lang=zh' : p.demo} target="_blank" rel="noopener">{p.kind === 'game' ? <T en="Play" zh="试玩" /> : <T en="Demo" zh="看演示" />} ↗</a>}
         </div>
       </div>
+    </article>
+  );
+}
+
+function BusinessCase() {
+  return (
+    <article className="x-card" data-rise>
+      <Link to="/experience/tiktok" className="x-shot x-office" tabIndex={-1} aria-hidden="true">
+        <img src="/img/tiktok.jpg" loading="lazy" alt="" />
+      </Link>
+      <div className="x-body">
+        <h3><Link to="/experience/tiktok">TikTok Shop</Link></h3>
+        <p className="x-tag"><T en="Should we automate campaign setup? I estimated the return on engineering time and helped run campaigns across six markets." zh="商业化资源包靠人工配置，值得投入工程资源做自动化吗？我负责收益测算，也参与了东南亚六国的活动执行。" /></p>
+        <ul className="x-stats"><li><T en="Strategy operations intern" zh="战略运营实习" /></li><li><T en="5,000+ sellers & creators screened" zh="筛选 5,000 余名商家与达人" /></li></ul>
+        <div className="x-btns"><Link className="x-btn glow" to="/experience/tiktok"><T en="Read the business case" zh="看业务复盘" /> →</Link></div>
+      </div>
+    </article>
+  );
+}
+
+function Spotlight() {
+  const p = PROJECTS[0];
+  return (
+    <article className="x-feature" data-rise>
+      <div>
+        <h2><T en="Admit Compass" zh="择校罗盘" /></h2>
+        <p className="x-byline"><T en="Ask AI · Design & evaluation" zh="Admit Compass · AI 问答设计与评测" /></p>
+        <p className="x-summary"><T en="Which college costs less? I led the design and evaluation of Ask AI. It retrieves federal data and checks each number against its source before showing the answer." zh="“这两所大学，哪所读下来更便宜？”我负责选校问答的设计与评测。系统从美国教育部数据中取数，逐项核对 AI 回答里的引用和数字。" /></p>
+        <ul className="x-stats">{p.stats.map((stat, i) => <li key={i}><T {...stat} /></li>)}</ul>
+        <div className="x-btns">
+          <Link to={href(p)} className="x-btn glow"><T en="Read the case" zh="看 AI 如何核对数字" /> →</Link>
+          <a className="x-btn" href={p.demo} target="_blank" rel="noopener"><T en="Try it live" zh="在线体验" /> ↗</a>
+        </div>
+        <small><T en="The live demo may take a moment to start." zh="演示站首次启动可能需要等待，案例内可直接看截图。" /></small>
+      </div>
+      <Link className="x-preview" to={href(p)}><img src={p.image} srcSet={srcSet(p)} sizes="(max-width: 860px) 95vw, 620px" alt={p.imageAlt} /></Link>
     </article>
   );
 }
@@ -74,7 +112,7 @@ const XP: { when: Bi; org: Bi; role: Bi; line: Bi }[] = [
     line: { en: 'Before Yale: Master of Management, UBC (2026); B.A. Economics, Duke (2025), GPA 3.807.', zh: '此前：UBC 管理学硕士（2026）；杜克大学经济学学士（2025），GPA 3.807。' } },
 ];
 
-export default function Explore({ lang, setLang, onMenu, menuOpen }: { lang: Lang; setLang: (l: Lang) => void; onMenu: () => void; menuOpen: boolean }) {
+export default function Explore({ ops, lang, setLang, onMenu, menuOpen }: { ops: boolean; lang: Lang; setLang: (l: Lang) => void; onMenu: () => void; menuOpen: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const [pinned, setPinned] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -96,37 +134,28 @@ export default function Explore({ lang, setLang, onMenu, menuOpen }: { lang: Lan
       <nav className={`x-bar${pinned ? ' on' : ''}`} aria-label="Sections">
         <a className="x-logo" href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}><span className="h-disc" aria-hidden="true" />Jacky Yao</a>
         <div className="x-links">
-          <a href="#x-projects"><T en="Projects" zh="项目" /></a>
-          <a href="#x-games"><T en="Games" zh="游戏" /></a>
+          <a href="#x-projects"><T en="Selected work" zh="精选案例" /></a>
           <a href="#x-xp"><T en="Experience" zh="经历" /></a>
-          <Link to="/notes"><T en="Notes" zh="笔记" /></Link>
+          <a href="#x-games"><T en="More work" zh="更多作品" /></a>
+          <a href="#x-notes"><T en="Notes" zh="笔记" /></a>
           <a href="#x-contact"><T en="Contact" zh="联系" /></a>
         </div>
         <button type="button" className="x-lang" onClick={() => { const l = lang === 'en' ? 'zh' : 'en'; event(`lang/${l}`); setLang(l); }}>{lang === 'en' ? '中文' : 'EN'}</button>
         <MenuButton open={menuOpen} onClick={onMenu} className="in-bar" />
       </nav>
 
-      <section className="x-sec x-intro" aria-label="Introduction">
-        <p className="x-eyebrow" data-rise>Jiaqi (Jacky) Yao · 姚嘉骐</p>
-        <h2 className="x-big" data-rise><T en={<>I turn messy problems into decisions you can <em>check</em>.</>} zh={<>我把复杂的问题，变成<em>可以被核验</em>的决策。</>} /></h2>
-        <p className="x-lede" data-rise><T en="Strategy and analytics background at TikTok Shop, Deloitte and IQVIA; now building AI products, each shipped with a measured eval. Yale SOM, Class of 2027." zh="在 TikTok Shop、德勤、IQVIA 做过策略与数据分析；现在做 AI 产品，每个上线的产品都带评测数据。耶鲁管理学院 2027 届。" /></p>
-        <div className="x-orgs" data-rise aria-label="Organizations">
-          {['Yale SOM', 'TikTok Shop', 'Deloitte', 'IQVIA', 'Duke', 'UBC', 'Peking University'].map((o) => <span key={o}>{o}</span>)}
+      <section className="x-sec" id="x-projects">
+        <div className="x-kicker"><span className="x-n">01</span><span className="x-line" /><T en="Selected work" zh="精选案例" /></div>
+        <Spotlight />
+        <div className="x-pair">
+          {ops && <BusinessCase />}
+          <Card p={PROJECTS[1]} i={0} lang={lang} />
+          {!ops && <BusinessCase />}
         </div>
       </section>
 
-      <section className="x-sec" id="x-projects">
-        <SecHead n="01" label={{ en: 'Projects', zh: '项目' }} title={{ en: 'Products I designed and shipped with AI coding tools', zh: '我主导设计、借助 AI 编程工具上线的产品' }} />
-        <div className="x-grid">{PROJECTS.map((p, i) => <Card key={p.id} p={p} i={i} />)}</div>
-      </section>
-
-      <section className="x-sec" id="x-games">
-        <SecHead n="02" label={{ en: 'Games', zh: '游戏' }} title={{ en: 'Games I directed, built with AI coding tools', zh: '我主导、借助 AI 编程工具做出来的游戏' }} />
-        <div className="x-grid">{GAMES.map((p, i) => <Card key={p.id} p={p} i={i} />)}</div>
-      </section>
-
       <section className="x-sec" id="x-xp">
-        <SecHead n="03" label={{ en: 'Experience', zh: '经历' }} title={{ en: 'Strategy, consulting and research', zh: '策略、咨询与研究' }} />
+        <SecHead n="02" label={{ en: 'Experience', zh: '经历' }} title={{ en: 'Strategy, consulting and research', zh: '策略、咨询与研究' }} />
         <ol className="x-log">
           {XP.map((x, i) => (
             <li key={i} data-rise style={{ transitionDelay: `${i * 0.06}s` }}>
@@ -138,9 +167,30 @@ export default function Explore({ lang, setLang, onMenu, menuOpen }: { lang: Lan
         <div className="x-more" data-rise>
           <Link className="x-btn" to="/experience"><T en="Full experience & skills" zh="完整经历与技能" /> →</Link>
           <Link className="x-btn" to="/about"><T en="About me" zh="关于我" /> →</Link>
-          <span className="en"><a className="x-btn glow" href="/resume/Jiaqi_Yao_Resume_EN.pdf" target="_blank" rel="noopener" onClick={() => event('resume/en@home')}>Résumé (PDF) ↗</a></span>
-          <span className="zh"><a className="x-btn glow" href="/resume/Jiaqi_Yao_Resume_CN.pdf" target="_blank" rel="noopener" onClick={() => event('resume/zh@home')}>简历 PDF ↗</a></span>
+          <span className="en"><a className="x-btn glow" href="/resume/Jiaqi_Yao_Resume_EN.pdf" target="_blank" rel="noopener">Résumé (PDF) ↗</a></span>
+          <span className="zh"><a className="x-btn glow" href="/resume/Jiaqi_Yao_Resume_CN.pdf" target="_blank" rel="noopener">简历 PDF ↗</a></span>
         </div>
+      </section>
+
+      <section className="x-sec" id="x-games">
+        <SecHead n="03" label={{ en: 'More work', zh: '更多作品' }} title={{ en: 'Tools and interactive experiments', zh: '效率工具与交互实验' }} />
+        <div className="x-grid">
+          {(ops ? [GAMES[0], PROJECTS[2], PROJECTS[3]] : [PROJECTS[2], GAMES[0], PROJECTS[3]]).map((p, i) => <Card key={p.id} p={p} i={i} lang={lang} />)}
+        </div>
+        <div className="x-more">
+          <Link className="x-btn" to="/projects"><T en="All projects" zh="全部项目" /> →</Link>
+          <Link className="x-btn" to="/games"><T en="All games" zh="全部游戏" /> →</Link>
+        </div>
+      </section>
+
+      <section className="x-sec" id="x-notes">
+        <SecHead n="04" label={{ en: 'Notes', zh: '产品笔记' }} title={{ en: 'Decisions behind the products', zh: '我如何做产品判断' }} />
+        <div className="x-reading">
+          <Link to="/notes/score-by-cost-of-error"><T en="Which AI errors cost someone a job opportunity?" zh="哪些 AI 错误会让人错失申请机会？" /> →</Link>
+          <Link to="/notes/test-the-scorer"><T en="Did the model fail, or did the scorer?" zh="模型答错了，还是评分器判错了？" /> →</Link>
+          <Link to="/notes/staging-on-real-infrastructure"><T en="Eight people joined a trip. Why did only seven show up?" zh="八个人同时加入旅行团，为什么只剩七个？" /> →</Link>
+        </div>
+        <div className="x-more"><Link to="/notes" className="x-btn"><T en="All notes" zh="全部笔记" /> →</Link></div>
       </section>
 
       <section className="x-sec x-contact" id="x-contact">
@@ -148,12 +198,12 @@ export default function Explore({ lang, setLang, onMenu, menuOpen }: { lang: Lan
         <h2 className="x-glow" data-rise><T en="LET’S TALK" zh="聊聊吧" /></h2>
         <p className="x-lede" data-rise><T en="Have a role or a problem in mind? Get in touch." zh="有合适的机会或想聊的问题？欢迎联系我。" /></p>
         <div className="x-more center" data-rise>
-          <a className="x-btn glow" href={`mailto:${EMAIL}`} onClick={() => event('contact/mailto@home')}>{EMAIL}</a>
+          <a className="x-btn glow" href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <button type="button" className="x-btn" onClick={copy}>{copied ? <T en="Copied" zh="已复制" /> : <T en="Copy email" zh="复制邮箱" />}</button>
           <a className="x-btn" href={LINKEDIN} target="_blank" rel="noopener">LinkedIn ↗</a>
           <a className="x-btn" href={GITHUB} target="_blank" rel="noopener">GitHub ↗</a>
         </div>
-        <p className="x-foot">New Haven, CT · <T en="Open to full-time roles in North America and China" zh="关注北美与国内的全职机会" /><br /><T en="This site counts visits anonymously, with no cookies and no personal data." zh="本站使用不含 cookie 的匿名访问统计，不收集个人信息。" /></p>
+        <p className="x-foot">New Haven, CT · <T en="Open to full-time roles in North America and China" zh="关注北美与国内的全职机会" /><br /><T en="This site counts visits anonymously, with no cookies and no personal data." zh="本站使用不含 cookie 的匿名访问统计，不收集个人信息。" /><br /><T en="Portfolio updates drafted by Codex under Jacky Yao’s direction." zh="本次作品集更新由 Codex 按姚嘉骐的指导起草。" /></p>
         <div className="x-planet" aria-hidden="true" />
       </section>
     </div>
