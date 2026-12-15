@@ -103,7 +103,7 @@ function Spotlight() {
 
 const XP: { when: Bi; org: Bi; role: Bi; line: Bi }[] = [
   { when: { en: '2025 · Shanghai', zh: '2025 · 上海' }, org: { en: 'ByteDance · TikTok Shop', zh: '字节跳动 · TikTok Shop' }, role: { en: 'Strategy Operations Intern', zh: '战略运营实习生' },
-    line: { en: 'Business case for automating Monetized Business Packages; Southeast Asia GMV penetration +1.5pp. 5,000+ sellers and creators screened across six markets.', zh: '商业化资源包（MBP）自动化的商业论证，东南亚 GMV 渗透率提升 1.5 个百分点；六国筛选 5,000 余名商家与达人。' } },
+    line: { en: 'Business case for automating Marketing Benefits Packages; Southeast Asia GMV penetration +1.5pp. 5,000+ sellers and creators screened across six markets.', zh: '商业化资源包（MBP）自动化的商业论证，东南亚 GMV 渗透率提升 1.5 个百分点；六国筛选 5,000 余名商家与达人。' } },
   { when: { en: '2024 · Beijing', zh: '2024 · 北京' }, org: { en: 'Deloitte Consulting', zh: '德勤咨询' }, role: { en: 'Consulting Analyst Intern', zh: '咨询分析师实习生' },
     line: { en: 'Six data-visualization reports and 30+ prototype pages; 18K+ retail records modeled in Python and Tableau.', zh: '6 份可视化报告、30 余页平台原型；用 Python、Tableau 分析 1.8 万余条零售数据。' } },
   { when: { en: '2023–24 · Shanghai', zh: '2023–24 · 上海' }, org: { en: 'IQVIA', zh: 'IQVIA' }, role: { en: 'Analyst Intern', zh: '分析师实习生' },
@@ -167,8 +167,8 @@ export default function Explore({ ops, lang, setLang, onMenu, menuOpen }: { ops:
         <div className="x-more" data-rise>
           <Link className="x-btn" to="/experience"><T en="Full experience & skills" zh="完整经历与技能" /> →</Link>
           <Link className="x-btn" to="/about"><T en="About me" zh="关于我" /> →</Link>
-          <span className="en"><a className="x-btn glow" href="/resume/Jiaqi_Yao_Resume_EN.pdf" target="_blank" rel="noopener">Résumé (PDF) ↗</a></span>
-          <span className="zh"><a className="x-btn glow" href="/resume/Jiaqi_Yao_Resume_CN.pdf" target="_blank" rel="noopener">简历 PDF ↗</a></span>
+          <span className="en"><a className="x-btn glow" href="/resume/Jiaqi_Yao_Resume_EN.pdf?v=2.0" target="_blank" rel="noopener">Résumé (PDF) ↗</a></span>
+          <span className="zh"><a className="x-btn glow" href="/resume/Jiaqi_Yao_Resume_CN.pdf?v=2.0" target="_blank" rel="noopener">简历 PDF ↗</a></span>
         </div>
       </section>
 

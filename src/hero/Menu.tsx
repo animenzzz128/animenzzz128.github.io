@@ -66,8 +66,8 @@ export default function Menu({ open, onClose, lang, setLang }: { open: boolean; 
         </div>
       </div>
       <div className="m-foot" style={{ transitionDelay: open ? '.36s' : '0s' }}>
-        <span className="en"><a className="x-btn glow" href="/resume/Jiaqi_Yao_Resume_EN.pdf" target="_blank" rel="noopener">Résumé (PDF) ↗</a></span>
-        <span className="zh"><a className="x-btn glow" href="/resume/Jiaqi_Yao_Resume_CN.pdf" target="_blank" rel="noopener">简历 PDF ↗</a></span>
+        <span className="en"><a className="x-btn glow" href="/resume/Jiaqi_Yao_Resume_EN.pdf?v=2.0" target="_blank" rel="noopener">Résumé (PDF) ↗</a></span>
+        <span className="zh"><a className="x-btn glow" href="/resume/Jiaqi_Yao_Resume_CN.pdf?v=2.0" target="_blank" rel="noopener">简历 PDF ↗</a></span>
         <div className="m-lang" role="group" aria-label="Language">
           <button type="button" aria-pressed={lang === 'en'} onClick={() => { if (lang !== 'en') event('lang/en'); setLang('en'); }}>EN</button>
           <button type="button" aria-pressed={lang === 'zh'} onClick={() => { if (lang !== 'zh') event('lang/zh'); setLang('zh'); }}>中文</button>

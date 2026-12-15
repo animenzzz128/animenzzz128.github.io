@@ -34,7 +34,7 @@ export default function Hero() {
         </ul>
         <div className="actions">
           <a className="btn primary" href="#contact"><span className="en">Contact me</span><span className="zh">联系我</span></a>
-          <span className="en"><a className="btn" href="/resume/Jiaqi_Yao_Resume_EN.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></span><span className="zh"><a className="btn" href="/resume/Jiaqi_Yao_Resume_CN.pdf" target="_blank" rel="noopener">简历 PDF</a></span>
+          <span className="en"><a className="btn" href="/resume/Jiaqi_Yao_Resume_EN.pdf?v=2.0" target="_blank" rel="noopener">Résumé (PDF)</a></span><span className="zh"><a className="btn" href="/resume/Jiaqi_Yao_Resume_CN.pdf?v=2.0" target="_blank" rel="noopener">简历 PDF</a></span>
         </div>
         <p className="hero-links">
           <a href="https://www.linkedin.com/in/jiaqi-jacky-yao-94188b25a/" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -51,7 +51,7 @@ export default function Hero() {
             <div><dt><span className="en">Location</span><span className="zh">地点</span></dt><dd><span className="en">New Haven, CT · open to North America &amp; China</span><span className="zh">美国纽黑文 · 北美与国内均可</span></dd></div>
           </dl>
           <div className="now-nums">
-            <div><b>+1.5pp</b><span className="en">GMV penetration of Monetized Business Packages, TikTok Shop SEA</span><span className="zh">TikTok Shop 东南亚商业化资源包 GMV 渗透率</span></div>
+            <div><b>+1.5pp</b><span className="en">GMV penetration of Marketing Benefits Packages, TikTok Shop SEA</span><span className="zh">TikTok Shop 东南亚商业化资源包 GMV 渗透率</span></div>
             <div><b>5,000+</b><span className="en">merchants &amp; creators, 6 markets</span><span className="zh">商家与达人，覆盖六国</span></div>
             <div><b>−60%</b><span className="en">critical AI hallucinations vs. baseline, TouTouLe</span><span className="zh">投投乐关键字段 AI 幻觉，较基线</span></div>
           </div>

@@ -25,7 +25,7 @@ export default function Experience() {
           <div className="xp-what">
             <h2><span className="en">ByteDance, TikTok Shop</span><span className="zh">字节跳动（TikTok Shop）</span> <span><span className="en">· Strategy Operations Intern, Regional Analytics &amp; Special Projects</span><span className="zh">· 战略运营实习生，区域分析与专项项目组</span></span></h2>
             <ul className="en">
-              <li>Built the analytics and business case for automating Monetized Business Packages (MBP), supporting Data Science and Engineering investment; contributed to a 1.5pp increase in Southeast Asia MBP GMV penetration.</li>
+              <li>Built the analytics and business case for automating Marketing Benefits Packages (MBP), supporting Data Science and Engineering investment; contributed to a 1.5pp increase in Southeast Asia MBP GMV penetration.</li>
               <li>Selected campaign KPIs and built 50+ Excel dashboards from scratch, analyzing about 200K cumulative seller, creator, product and campaign data points to identify performance gaps.</li>
               <li>Screened 5K+ sellers and creators across six Southeast Asian markets and coordinated with 30+ local-market contacts; targeted pools saw ad revenue/GMV rise 0.5–0.8pp and incremental ad revenue/incremental GMV rise 0.2–0.6pp.</li>
             </ul>
@@ -68,7 +68,7 @@ export default function Experience() {
         </div>
       </section>
       <EducationSection />
-      <p className="links more"><span className="en"><a href="/resume/Jiaqi_Yao_Resume_EN.pdf" target="_blank" rel="noopener">Download résumé (PDF) ↗</a> · <a href="/resume/Jiaqi_Yao_Resume_CN.pdf" target="_blank" rel="noopener">中文简历 ↗</a></span><span className="zh"><a href="/resume/Jiaqi_Yao_Resume_CN.pdf" target="_blank" rel="noopener">下载中文简历 (PDF) ↗</a> · <a href="/resume/Jiaqi_Yao_Resume_EN.pdf" target="_blank" rel="noopener">English résumé ↗</a></span></p>
+      <p className="links more"><span className="en"><a href="/resume/Jiaqi_Yao_Resume_EN.pdf?v=2.0" target="_blank" rel="noopener">Download résumé (PDF) ↗</a> · <a href="/resume/Jiaqi_Yao_Resume_CN.pdf?v=2.0" target="_blank" rel="noopener">中文简历 ↗</a></span><span className="zh"><a href="/resume/Jiaqi_Yao_Resume_CN.pdf?v=2.0" target="_blank" rel="noopener">下载中文简历 (PDF) ↗</a> · <a href="/resume/Jiaqi_Yao_Resume_EN.pdf?v=2.0" target="_blank" rel="noopener">English résumé ↗</a></span></p>
     </div>
   );
 }
