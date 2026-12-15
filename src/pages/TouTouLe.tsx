@@ -15,7 +15,7 @@ export default function TouTouLe() {
       <article className="case" id="toutoule">
         <div className="case-meta">
           <strong>投投乐 TouTouLe</strong>
-          <span><span className="en">Product, evals &amp; launch, solo; code written by AI agents</span><span className="zh">产品、评测与上线（独立完成），代码由 AI 编程代理编写</span></span>
+          <span><span className="en">Product, evaluation and launch, solo · AI-assisted development</span><span className="zh">独立负责产品、评测与上线，使用 AI 辅助开发</span></span>
           <span>2026.09 —</span>
           <span>Python · Claude API · Pydantic · SQLite · React · TypeScript</span>
         </div>
@@ -39,7 +39,7 @@ export default function TouTouLe() {
           </figure>
           <dl className="prm">
             <div><dt><span className="en">Problem</span><span className="zh">问题</span></dt><dd><span className="en">Finding eligibility, application caps, deadline and required materials in a posting by hand took a median of 5 minutes (5 postings timed), and in a blind check I got 3 of 25 critical fields wrong, on exactly the fields where an error costs an application.</span><span className="zh">人工在一条 JD 里找出资格、投递上限、截止日期和材料要求，实测中位数 5 分钟（计时 5 条）；盲测中我在 25 个关键字段里错了 3 个，而这些恰恰是一旦弄错就会浪费投递机会的字段。</span></dd></div>
-            <div><dt><span className="en">My role</span><span className="zh">我的角色</span></dt><dd><span className="en">Solo owner: PRD, decision log, eval design, label review and launch. Another model drafted the eval labels; I labeled 5 postings blind as a check, read through the rest, and checked every critical-field disagreement against the posting. AI coding agents (Claude Code and Codex) wrote the code under my direction.</span><span className="zh">独立负责 PRD、决策日志、评测设计、标注审核和上线。评测标注由另一个模型起草；我先盲标 5 条 JD 做对照，通读其余标注，并把每一处关键字段分歧都对照原文核查；代码由 AI 编程代理（Claude Code 和 Codex）按我的方向编写。</span></dd></div>
+            <div><dt><span className="en">My role</span><span className="zh">我的角色</span></dt><dd><span className="en">Solo owner: PRD, decision log, eval design, label review and launch. A separate model proposed the initial labels. I labeled 5 postings blind as a check, read through the rest, and checked every critical-field disagreement against the posting.</span><span className="zh">独立负责 PRD、决策日志、评测设计、标注审核和上线。另一个模型给出初始标注。我先盲标 5 条 JD 做对照，通读其余标注，并把每一处关键字段分歧都对照原文核查。</span></dd></div>
             <div><dt><span className="en">Outcome</span><span className="zh">结果</span></dt><dd><span className="en">A bilingual web app is live on GitHub Pages, with English and Chinese postings. In a fresh run, critical hallucinations fell from 20 to 8 of 249 (−60%) vs. a same-model baseline; critical misses 6 of 67.</span><span className="zh">中英双语网页应用已在 GitHub Pages 上线，含中文和英文 JD。复跑中关键字段幻觉由 20/249 降至 8/249（相对同模型基线下降 60%），关键字段漏检为 6/67。</span></dd></div>
           </dl>
           <figure className="shot">

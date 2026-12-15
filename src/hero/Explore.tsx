@@ -203,7 +203,7 @@ export default function Explore({ ops, lang, setLang, onMenu, menuOpen }: { ops:
           <a className="x-btn" href={LINKEDIN} target="_blank" rel="noopener">LinkedIn ↗</a>
           <a className="x-btn" href={GITHUB} target="_blank" rel="noopener">GitHub ↗</a>
         </div>
-        <p className="x-foot">New Haven, CT · <T en="Open to full-time roles in North America and China" zh="关注北美与国内的全职机会" /><br /><T en="This site counts visits anonymously, with no cookies and no personal data." zh="本站使用不含 cookie 的匿名访问统计，不收集个人信息。" /><br /><T en="Portfolio updates drafted by Codex under Jacky Yao’s direction." zh="本次作品集更新由 Codex 按姚嘉骐的指导起草。" /></p>
+        <p className="x-foot">New Haven, CT · <T en="Open to full-time roles in North America and China" zh="关注北美与国内的全职机会" /><br /><T en="This site counts visits anonymously, with no cookies and no personal data." zh="本站使用不含 cookie 的匿名访问统计，不收集个人信息。" /></p>
         <div className="x-planet" aria-hidden="true" />
       </section>
     </div>
