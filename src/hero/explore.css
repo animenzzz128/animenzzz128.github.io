@@ -31,14 +31,8 @@
 
 /* sections */
 .x-sec { max-width: 1180px; margin: 0 auto; padding: clamp(72px, 10vw, 130px) clamp(20px, 4vw, 40px) 0; }
-.x-intro { text-align: center; padding-top: clamp(96px, 12vw, 150px); }
 .x-eyebrow { font-weight: 700; font-size: 13px; letter-spacing: .38em; text-transform: uppercase; color: #CDD2E6; margin: 0 0 18px; }
-.x-big { font-family: 'Archivo Variable', sans-serif; font-style: italic; font-weight: 900; font-stretch: 94%; letter-spacing: -.02em; line-height: 1.04;
-  font-size: clamp(34px, 6vw, 84px); margin: 0 auto; max-width: 15ch; text-wrap: balance; }
-:root[data-lang="zh"] .x-big { font-family: 'Noto Sans SC', sans-serif; font-style: normal; max-width: 14em; letter-spacing: 0; line-height: 1.25; font-size: clamp(30px, 5vw, 64px); }
-.x-big em { font-style: inherit; color: #fff; text-shadow: 0 0 14px rgba(255,255,255,.8), 0 0 34px rgba(170,210,255,.8), 0 0 70px rgba(60,120,255,.85); }
 .x-lede { color: #CDD2E6; font-size: clamp(16px, 1.6vw, 20px); line-height: 1.6; max-width: 46em; margin: 26px auto 0; }
-.x-orgs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 30px; margin-top: 40px; color: rgba(205,210,230,.7); font-weight: 700; letter-spacing: .06em; }
 
 .x-head { margin-bottom: 38px; }
 .x-kicker { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 13px; letter-spacing: .32em; text-transform: uppercase; color: #CDD2E6; }
@@ -95,7 +89,7 @@
 .x-glow { font-family: 'Archivo Variable', sans-serif; font-style: italic; font-weight: 900; font-stretch: 94%; letter-spacing: -.02em; line-height: 1;
   font-size: clamp(54px, 11vw, 150px); margin: 0; text-shadow: 0 0 14px rgba(255,255,255,.85), 0 0 34px rgba(170,210,255,.8), 0 0 70px rgba(60,120,255,.85); }
 :root[data-lang="zh"] .x-glow { font-family: 'Noto Sans SC', sans-serif; font-style: normal; letter-spacing: .04em; }
-.x-foot { margin: 70px auto 0; padding-bottom: 150px; color: rgba(205,210,230,.55); font-size: 13px; line-height: 1.8; position: relative; z-index: 1; }
+.x-foot { margin: 70px auto 0; padding-bottom: 150px; color: rgba(205,210,230,.8); font-size: 13px; line-height: 1.8; position: relative; z-index: 1; }
 .x-planet { position: absolute; left: 50%; bottom: -78vw; translate: -50% 0; width: 140vw; height: 90vw; border-radius: 50%; pointer-events: none;
   background: radial-gradient(closest-side, #e07a2a 0%, #b5521a 55%, #5b2410 80%, transparent 100%);
   box-shadow: 0 0 120px 30px rgba(255,150,60,.35), 0 0 260px 80px rgba(255,120,40,.18); opacity: .85; }
@@ -158,3 +152,28 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 .m-lang button { font: inherit; font-size: 14px; color: #CDD2E6; background: none; border: 0; padding: 9px 16px; cursor: pointer; }
 .m-lang button[aria-pressed="true"] { color: #fff; background: linear-gradient(120deg, #2f6bff, #8a4dff); }
 @media (prefers-reduced-motion: reduce) { .m-menu, .m-secs button, .m-more, .m-foot { transition: none; } }
+
+/* The lead case gets a full-width spread. Other projects keep the original gallery. */
+#x-projects { padding-top: clamp(96px, 11vh, 125px); }
+.x-feature { display: grid; grid-template-columns: 41% minmax(0,1fr); align-items: center; gap: 5%; margin: 26px 0 52px; }
+.x-feature h2 { font: italic 900 clamp(38px, 4.5vw, 64px)/1.12 'Archivo Variable', sans-serif; letter-spacing: -.03em; margin: 0; }
+:root[data-lang="zh"] .x-feature h2 { font-family: 'Noto Sans SC', sans-serif; font-style: normal; }
+.x-byline { margin: 10px 0; color: #ffbc81; font-weight: 700; font-size: 17px; }
+.x-summary { margin: 18px 0; color: #dce4fa; font-size: 17px; line-height: 1.7; }
+.x-feature .x-btns { margin: 18px 0 10px; }
+.x-feature small { font-size: 13px; color: #adb9d7; }
+.x-preview { display: block; background: linear-gradient(125deg,#859cff50,#ffe6bd33); padding: 12px; border: 1px solid #ffffff30; border-radius: 22px; box-shadow: 0 20px 80px #3867ff20; }
+.x-preview img { width: 100%; height: auto; display: block; border-radius: 12px; }
+.x-preview:hover { border-color: #bdd8ff; }
+.x-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.x-office img { object-position: 50% 34%; }
+.x-reading a { display: block; border-top: 1px solid #ffffff26; font-size: clamp(16px, 1.6vw, 21px); padding: 20px 0; }
+.x-reading a:hover { color: #ffbf85; }
+@media (max-width: 860px) {
+  .x-feature { grid-template-columns: 1fr; gap: 22px; margin: 20px 0 32px; }
+  .x-feature .x-summary { font-size: 16px; margin: 12px 0; }
+  .x-feature .x-btns { margin-top: 10px; }
+  .x-preview { padding: 7px; border-radius: 16px; }
+}
+@media (max-width: 700px) { .x-pair { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .x-btn { padding: 10px 14px; } }

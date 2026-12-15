@@ -1,7 +1,7 @@
 import { Suspense, useEffect } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import meta from '../meta.json';
-import { useLang } from '../lang';
+import { homeUrl, useLang } from '../lang';
 import Contact from './Contact';
 import T from './T';
 import { event, track } from '../analytics';
@@ -48,7 +48,7 @@ export default function Layout() {
       <a className="skip" href="#top" onClick={(e) => { e.preventDefault(); document.getElementById('top')?.focus(); }}><T en="Skip to content" zh="跳到正文" /></a>
       <header className="bar">
         <div className="wrap">
-          <Link className="monogram" to="/">JY<span style={{ color: 'var(--muted)' }}>.</span></Link>
+          <Link className="monogram" to={homeUrl}>JY<span style={{ color: 'var(--muted)' }}>.</span></Link>
           <nav className="nav" aria-label="Pages">
             <div className="nav-links">
               <NavLink to="/projects"><T en="Projects" zh="项目" /></NavLink>

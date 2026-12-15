@@ -1,12 +1,12 @@
 {
   "/": {
     "title": "Jiaqi (Jacky) Yao",
-    "description": "Jiaqi (Jacky) Yao. Product, strategy and operations. Yale SOM MMS 2027.",
+    "description": "Jacky Yao · AI product management and operations · Yale SOM 2027. Explore Admit Compass, TouTouLe and TikTok Shop.",
     "image": "/og/home.png"
   },
   "/projects": {
     "title": "Projects · Jiaqi (Jacky) Yao",
-    "description": "Products Jiaqi (Jacky) Yao designed and shipped with AI coding tools: Dayweave, TouTouLe, Admit Compass, Grad Trip and Jacky's Room.",
+    "description": "Product case studies by Jacky Yao, including Admit Compass, TouTouLe, Dayweave, Grad Trip and Jacky's Room.",
     "image": "/og/home.png"
   },
   "/projects/toutoule": {
@@ -58,6 +58,11 @@
     "title": "Level 0: Threshold · Jiaqi (Jacky) Yao",
     "description": "Level 0: Threshold, a Backrooms survival-horror shooter for the browser. Case study by Jiaqi (Jacky) Yao.",
     "image": "/og/level0.png"
+  },
+  "/experience/tiktok": {
+    "title": "TikTok Shop · Jacky Yao",
+    "description": "Evaluating automation and coordinating campaigns in six Southeast Asian markets as a strategy operations intern.",
+    "image": "/og/home.png"
   },
   "/experience": {
     "title": "Experience · Jiaqi (Jacky) Yao",

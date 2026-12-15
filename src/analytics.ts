@@ -41,7 +41,8 @@ function send(v: Parameters<GC['count']>[0]) {
 
 /** Where on the site a click happened: the nearest marked region, else the kind of page. */
 function place(el: Element) {
-  if (el.closest('.hero-band')) return 'hero';
+  if (el.closest('#site-menu')) return 'menu';
+  if (el.closest('.hero-band, .hero-stage')) return 'hero';
   if (el.closest('#contact')) return 'contact';
   if (el.closest('.feats')) return 'wall';
   if (el.closest('header.bar')) return 'nav';
@@ -59,16 +60,17 @@ function linkEvent(a: HTMLAnchorElement): string | undefined {
   const at = `@${place(a)}`;
   if (url.protocol === 'mailto:') return `contact/email${at}`;
   if (url.pathname.endsWith('.pdf') && url.origin === location.origin) return `resume/${/_CN\.pdf$/i.test(url.pathname) ? 'zh' : 'en'}${at}`;
-  if (url.origin === location.origin) {
-    // A work opened from the home wall: which frames people actually pick.
-    const work = a.closest('.feats') && WORKS.find((p) => url.pathname.replace(/\/$/, '').endsWith(`/${p.id}`));
-    return work ? `work/${work.id}@wall` : undefined;
-  }
-  if (url.host.endsWith('linkedin.com')) return `contact/linkedin${at}`;
-  if (url.host === 'github.com' && /^\/animenzzz128\/?$/.test(url.pathname)) return `contact/github${at}`;
+  if (url.origin === location.origin && url.pathname.startsWith('/video/dayweave-demo-')) return `video/dayweave${at}`;
   const bare = url.origin + url.pathname;
   const demo = WORKS.find((p) => p.demo && sameLink(new URL(p.demo).origin + new URL(p.demo).pathname, bare) && !url.hash);
   if (demo) return `demo/${demo.id}${at}`;
+  if (url.origin === location.origin) {
+    // A work opened from the home wall: which frames people actually pick.
+    const work = a.closest('.feats, #x-projects, #x-games') && WORKS.find((p) => url.pathname.replace(/\/$/, '').endsWith(`/${p.id}`));
+    return work ? `work/${work.id}${at}` : undefined;
+  }
+  if (url.host.endsWith('linkedin.com')) return `contact/linkedin${at}`;
+  if (url.host === 'github.com' && /^\/animenzzz128\/?$/.test(url.pathname)) return `contact/github${at}`;
   // Any other link out of a case study or note is supporting evidence: the repo, an eval, a decision log.
   const [, sec, id] = location.pathname.split('/');
   const tail = [clean(url.host + url.pathname), url.hash.replace(/^#\/?/, '')].filter(Boolean).join('#');
@@ -76,7 +78,7 @@ function linkEvent(a: HTMLAnchorElement): string | undefined {
 }
 
 export function initAnalytics() {
-  if (!GOATCOUNTER_CODE || location.hostname === 'localhost' || ownDevice()) { off = true; cleanAddress(); return; }
+  if (!GOATCOUNTER_CODE || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) || ownDevice()) { off = true; cleanAddress(); return; }
   window.goatcounter = { no_onload: true } as Window['goatcounter'];
   const s = document.createElement('script');
   s.async = true;

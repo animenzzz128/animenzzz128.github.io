@@ -9,11 +9,11 @@ export default function Games() {
       <section>
         <div className="sec-head">
           <div className="eyebrow"><T en="Games" zh="游戏作品" /></div>
-          <h1><T en="Games I directed, built with AI coding tools" zh="我主导、借助 AI 编程工具做出来的游戏" /></h1>
+          <h1><T en="Games and interactive experiments" zh="游戏与交互实验" /></h1>
         </div>
         <ProjectCards works={GAMES} />
         <div className="links more">
-          <Link to="/projects"><T en="Projects" zh="个人项目" /> →</Link>
+          <Link to="/projects"><T en="Projects" zh="产品项目" /> →</Link>
         </div>
       </section>
     </div>

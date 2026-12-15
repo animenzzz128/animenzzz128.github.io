@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { EducationSection } from '../components/EducationSection';
 import T from '../components/T';
 import type { Bi } from '../lang';
@@ -33,6 +34,7 @@ export default function Experience() {
               <li>选取活动监测指标，从零搭建并维护 50 余份 Excel 看板，分析累计约 20 万条商家、达人、商品及活动数据点，定位表现差异。</li>
               <li>在东南亚六国累计筛选 5,000 余名商家与达人，协同 30 余名当地市场对接人推进活动；目标群体广告收入/GMV 提升 0.5–0.8 个百分点，增量广告收入/增量 GMV 提升 0.2–0.6 个百分点。</li>
             </ul>
+            <div className="links"><Link to="/experience/tiktok"><T en="Read the TikTok Shop case" zh="查看 TikTok Shop 业务复盘" /> →</Link></div>
             <Skills items={['Excel', { en: 'KPI design', zh: '指标设计' }, { en: 'Business case', zh: '商业论证' }, { en: 'Seller & creator analytics', zh: '商家与达人分析' }, { en: 'Cross-market coordination', zh: '跨市场协作' }]} />
           </div>
         </div>

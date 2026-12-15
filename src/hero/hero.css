@@ -57,7 +57,7 @@ html.hero-cursor .hero-stage, html.hero-cursor .hero-stage * { cursor: none; }
 @keyframes tip-bob { 50% { translate: 6px -50%; } }
 .hero-stage .h-push.lit .h-push-tip { opacity: .55; }
 
-/* Enter cue: desktop "scroll to enter" with a bouncing arrow; phones get a swipe hint that fades out. */
+/* Secondary scroll cue on large screens. */
 .hero-stage .h-enter { position: absolute; right: max(20px, calc(50% - 720 * var(--u) + 55 * var(--u))); bottom: calc(var(--peek) + max(20px, 88 * var(--u))); z-index: 5;
   display: none; flex-direction: row; align-items: center; gap: 14px; color: #CDD2E6 !important; font-weight: 700; font-size: 12px; letter-spacing: .28em; text-transform: uppercase;
   animation: cue-in .8s 2s both; }
@@ -66,18 +66,6 @@ html.hero-cursor .hero-stage, html.hero-cursor .hero-stage * { cursor: none; }
 .hero-stage .h-enter:hover .h-enter-arrow { border-color: #fff; box-shadow: 0 0 18px rgba(120,170,255,.6); }
 @keyframes wheel { 0% { opacity: 0; translate: 0 -4px; } 30% { opacity: 1; } 70% { opacity: 1; translate: 0 14px; } 100% { opacity: 0; translate: 0 18px; } }
 @keyframes cue-in { from { opacity: 0; translate: 0 10px; } }
-.h-swipe { position: absolute; left: 50%; translate: -50% 0; bottom: calc(var(--peek) + 110px); z-index: 5; display: none; align-items: center; gap: 10px;
-  padding: 9px 16px; border-radius: 999px; background: rgba(2,4,13,.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255,255,255,.16); font-weight: 700; font-size: 13px; letter-spacing: .12em; color: #fff; white-space: nowrap; pointer-events: none;
-  animation: swipe-life 6s 1.8s both; }
-.h-swipe-dot { width: 28px; height: 10px; position: relative; }
-.h-swipe-dot::before { content: ""; position: absolute; top: 0; left: 0; width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px #9fd3ff; animation: swipe-dot 1.2s ease-in-out infinite alternate; }
-@keyframes swipe-dot { to { left: 18px; } }
-@keyframes swipe-life { 0% { opacity: 0; translate: -50% 10px; } 10%, 75% { opacity: 1; translate: -50% 0; } 100% { opacity: 0; translate: -50% 0; } }
-@media (pointer: fine) { .hero-stage .h-enter { display: flex; } }
-@media (pointer: coarse) { .h-swipe { display: inline-flex; } }
-@media (prefers-reduced-motion: reduce) { .h-enter-arrow i, .h-swipe-dot::before, .h-push-tip { animation: none; } .h-swipe { animation: none; opacity: 1; } }
-
 /* Header, copy and captions are placed in frame units, relative to the frame's corner on the screen. */
 .h-head-bar { position: absolute; inset: 0; pointer-events: none; }
 .h-logo { pointer-events: auto; position: absolute; }
@@ -92,35 +80,83 @@ html.hero-cursor .hero-stage, html.hero-cursor .hero-stage * { cursor: none; }
   font-size: calc(100 * var(--u)); line-height: 1.05; letter-spacing: -.02em; color: #fff;
   text-shadow: 0 0 calc(14 * var(--u)) rgba(255,255,255,.85), 0 0 calc(34 * var(--u)) rgba(170,210,255,.8), 0 0 calc(70 * var(--u)) rgba(60,120,255,.85); }
 .h-sub { margin-top: calc(9 * var(--u)) !important; font-size: max(13px, calc(23 * var(--u))); color: #CDD2E6; }
-.h-cap { text-shadow: 0 1px 6px rgba(0,0,0,.6); position: absolute; bottom: calc(var(--peek) + max(14px, 50 * var(--u))); font-weight: 700; font-size: max(11px, calc(12.2 * var(--u))); letter-spacing: .04em; }
-.h-cap.left { left: max(20px, calc(50% - 720 * var(--u) + 55 * var(--u))); }
-.h-cap.right { right: max(20px, calc(50% - 720 * var(--u) + 55 * var(--u))); }
-a.h-cap:hover { opacity: .75; }
-
-/* Phones: the frame still covers the screen; header, copy and captions pin to the screen instead. */
-@media (max-width: 820px), (max-aspect-ratio: 3/4) {
-  .h-logo { position: absolute; left: 20px; top: 20px; font-size: 20px; gap: 9px; }
-  .h-disc { width: 26px; height: 26px; }
-  .h-copy { position: absolute; top: 92px; padding: 0 20px; }
-  .h-eyebrow { font-size: 14px; }
-  .h-title { font-size: clamp(40px, 15vw, 64px); text-shadow: 0 0 10px rgba(255,255,255,.85), 0 0 24px rgba(170,210,255,.8), 0 0 48px rgba(60,120,255,.85); }
-  .h-sub { font-size: 16px; margin-top: 8px !important; }
-  .h-cap { position: absolute; bottom: calc(var(--peek) + 14px); font-size: 12px; }
-  .h-cap.left { left: 20px; } .h-cap.right { right: 20px; left: auto; }
-}
-
-/* Phones on their side: the copy moves to the empty left of the scene so it clears his head. */
-@media (orientation: landscape) and (max-height: 500px) {
-  .h-copy { left: max(24px, env(safe-area-inset-left, 0px)); right: auto; top: 50%; transform: translateY(-60%); width: 30%; text-align: left; }
-  .h-eyebrow { padding-left: 0; }
-  .h-title { font-size: clamp(36px, 7vw, 64px); }
-  .h-sub { font-size: 13px; }
-  .h-swipe { bottom: auto; top: 16px; }
-}
-/* The smallest phones have no room for the captions beside the button; both are also in the content below. */
-@media (max-width: 360px) { .h-cap { display: none; } }
-
 .h-dot, .h-ring { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 100; display: none; }
 html.hero-cursor.hero-cursor-in .h-dot, html.hero-cursor.hero-cursor-in .h-ring { display: block; }
 .h-dot { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #fff; }
 .h-ring { width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 1.5px solid #fff; }
+
+/* Keep the whole animated scene together so the helmet and pointer stay aligned. */
+.hero-stage { --edge: max(6vw, (100vw - 1340px) / 2); --scene: .94; }
+.h-frame { left: calc(70% - 720 * var(--u)); }
+.h-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, #02040d 1%, rgba(2,4,13,.85) 15%, transparent 41%); }
+.h-head-bar { z-index: 3; }
+.h-logo { left: var(--edge); top: 38px; font-size: 23px; gap: 10px; }
+.h-disc { width: 26px; height: 26px; }
+.h-nav { display: flex; align-items: center; gap: 32px; position: absolute; right: var(--edge); top: 32px; font-size: 15px; pointer-events: auto; }
+.h-nav a:hover, .h-mail:hover { color: #ffd2a8; }
+.h-nav button { border: 1px solid #ffffff52; border-radius: 30px; padding: 8px 16px; }
+.h-copy { top: 49%; transform: translateY(-50%); text-align: left; left: var(--edge); right: auto; width: min(39vw, 520px); }
+.h-eyebrow { padding: 0; color: #ffbf85; font-size: 16px; }
+.h-title { font-size: min(10vw, 15svh, 150px); margin: 9px 0 18px; text-shadow: 0 0 20px #bed9ff65, 0 0 70px #5393ff4a; }
+.h-sub { font-size: clamp(22px, 2.3vw, 36px); color: white; line-height: 1.2; }
+.h-bio { color: #e2e9ff; margin-top: 10px; font-size: clamp(15px, 1.25vw, 20px); }
+.h-about { color: #bdc7dd; margin: 24px 0 0; max-width: 25em; font-size: clamp(15px, 1.25vw, 20px); line-height: 1.7; text-wrap: pretty; }
+.h-actions { margin-top: 32px; display: flex; align-items: center; gap: 12px; pointer-events: auto; }
+.h-actions a, .h-actions button { display: inline-flex; align-items: center; gap: 9px; justify-content: center; min-height: 48px; border-radius: 28px; font-size: 15px; font-weight: 700; padding: 0 21px; white-space: nowrap; transition: background .2s; }
+.h-actions button { background: #fff; color: #0a1021; }
+.h-actions button:hover { background: #ffd2a8; }
+.h-actions a:not(.h-mail) { border: 1px solid #ffffff59; background: #131928cc; }
+.h-actions a:hover { background: #ffffff20; }
+.h-actions .h-mail { padding: 0 9px; }
+.h-push-tip { letter-spacing: .04em; }
+.hero-stage .h-enter { display: flex; left: var(--edge); right: auto; bottom: calc(var(--peek) + 4vh); }
+.h-enter-arrow { order: -1; width: 26px; height: 40px; }
+@media (max-width: 900px) { .h-nav { display: none; } }
+@media (max-width: 1100px) { .h-actions a, .h-actions button { font-size: 14px; padding: 0 14px; } }
+@media (max-width: 800px), (max-aspect-ratio: 1/1) {
+  .hero-stage { --scene: .63; }
+  .h-frame { left: calc(50% - 720 * var(--u)); }
+  .h-frame::after, .hero-stage .h-enter, .h-about { display: none; }
+  .h-logo { top: 24px; font-size: 19px; }
+  .h-copy { left: 0; top: max(68px, 10svh); width: 100%; transform: none; text-align: center; }
+  .h-eyebrow { font-size: 13px; padding-left: .46em; }
+  .h-title { font-size: clamp(36px, 7.6svh, 82px); margin: 2px 0 4px; }
+  .h-sub { font-size: clamp(17px, 2.45svh, 26px); margin: 0 !important; }
+  .h-bio { margin-top: 5px; font-size: clamp(13px, 1.7svh, 18px); }
+  .h-actions { margin-top: 2svh; gap: 8px; justify-content: center; }
+  .h-actions a, .h-actions button { min-height: 42px; gap: 5px; padding: 0 15px; font-size: 14px; }
+}
+@media (max-height: 700px) { .hero-stage .h-enter, .h-about { display: none; } }
+@media (max-height: 680px) and (orientation: portrait) {
+  .hero-stage { --scene: .55; }
+  .h-copy { top: 58px; }
+  .h-actions a, .h-actions button { padding: 0 10px; font-size: 13px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero-stage { --scene: .86; }
+  .h-frame { left: calc(73% - 720 * var(--u)); }
+  .h-copy { width: 43vw; left: 4vw; text-align: left; top: 53%; transform: translateY(-50%); }
+  .h-actions { justify-content: start; margin-top: 10px; }
+  .h-actions a, .h-actions button { padding: 0 10px; min-height: 36px; font-size: 13px; }
+  .h-eyebrow, .h-actions .h-mail { display: none; }
+  .h-title { font-size: 12svh; margin: 2px 0; }
+  .h-bio { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.hero-on { scroll-behavior: auto; }
+  .h-enter-arrow i, .h-push-tip, .hero-stage .h-enter { animation: none; }
+}
+
+@media (min-width: 801px) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) {
+  .hero-stage::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(90deg, #02040dbb 0%, #02040d80 42%, transparent 58%); }
+  .h-copy, .h-dot, .h-ring { z-index: 2; }
+}
+@media (min-width: 801px) and (max-width: 960px) { .h-actions .h-mail { display: none; } }
+@media (max-width: 355px) { .h-actions .h-mail { display: none; } }
+@media (max-height: 520px) and (orientation: landscape) {
+  .h-nav { display: none; }
+  .hero-stage .m-burger.on-hero { display: block; }
+  .h-logo { top: 18px; left: 4vw; font-size: 16px; }
+}

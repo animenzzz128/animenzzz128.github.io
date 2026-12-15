@@ -23,18 +23,58 @@ export type Project = {
 /** Every work, in display order within each section. */
 export const WORKS: Project[] = [
   {
+    id: 'compass',
+    kind: 'project',
+    name: '择校罗盘 Admit Compass',
+    tagline: { en: 'Compare US colleges and check the source behind each AI answer.', zh: '用美国教育部数据对比院校，逐条核对 AI 回答里的数字。' },
+    blurb: {
+      en: "A five-person team's US college search: federal data on 2,462 schools, one-sentence search, similar schools, shortlists and comparison. Ask AI answers only from retrieved records, and the server checks every citation and number.",
+      zh: '5 人团队做的美国本科选校工具：2,462 所学校的联邦数据，一句话搜索、相似学校、收藏对比。Ask AI 只用检索到的数据回答，服务器逐个核对引用和数字。',
+    },
+    stats: [
+      { en: 'Team of 5 · 3 sprints', zh: '5 人团队 · 3 轮迭代' },
+      { en: '2,462 colleges', zh: '2,462 所院校' },
+      { en: '17 questions · 42/43 checks passed after fixes', zh: '17 题 · 修复后通过 42/43 项检查' },
+    ],
+    image: '/img/compass.jpg',
+    imageWidth: 1920,
+    imageAlt: 'Admit Compass compare page: three schools drawn on one five-axis chart, with shortlist chips beside it',
+    demo: 'https://noble-shape-staging.onrender.com',
+    repo: 'https://github.com/animenzzz128/project-five-guys',
+  },
+  {
+    id: 'toutoule',
+    kind: 'project',
+    name: '投投乐 TouTouLe',
+    tagline: { en: 'Check job eligibility against the original posting before ruling yourself out.', zh: '放弃一次申请前，先核对岗位原文。AI 提取条件，规则判断资格。' },
+    blurb: {
+      en: 'Every extracted field quotes the posting, rules decide eligibility, and errors are measured where they cost an opportunity. A bilingual web app lets you tap any answer to see the sentence it came from.',
+      zh: '每个抽取字段都引用原文，资格由规则判断，并在出错代价最高的字段上实测错误率。中英双语网页应用里，点任意答案就能看到它出自原文哪句话。',
+    },
+    stats: [
+      { en: '50 postings · same model', zh: '50 条 JD · 同模型对照' },
+      { en: 'Unsupported critical fields 20/249 → 8/249', zh: '关键字段幻觉 20/249 → 8/249' },
+      { en: 'Misses 5/67 → 6/67', zh: '漏检 5/67 → 6/67' },
+    ],
+    image: '/img/toutoule.jpg',
+    imageWidth: 1920,
+    imageAlt: 'TouTouLe web app: choose a posting, then key facts stated, best résumé fit and rule flags, with the Decide panel on the right',
+    demo: 'https://animenzzz128.github.io/toutoule/',
+    repo: 'https://github.com/animenzzz128/toutoule',
+  },
+  {
     id: 'dayweave',
     kind: 'project',
     name: 'Dayweave',
-    tagline: { en: 'An AI daily planner I run every day: it plans, I approve', zh: '我每天在用的 AI 日程助手：它来排，我来批' },
+    tagline: { en: 'An AI planner that waits for my approval before editing my calendar.', zh: '把课表和邮件整理成计划。我确认具体版本后，它才能写入日历。' },
     blurb: {
       en: 'Collects coursework, calendar and school mail every morning, drafts the day around classes and deadlines, and writes only the version I approve to Google Calendar, after a live recheck.',
       zh: '每天早上自动收集课程、日历和学校邮件，围绕课表和截止日期排好当天，实时复查后只把我批准的版本写进 Google 日历。',
     },
     stats: [
-      { en: 'AI eval 61/63', zh: 'AI 评测 61/63' },
-      { en: '$0 API spend in daily use', zh: '日常使用 0 API 花费' },
-      { en: 'Bilingual live demo', zh: '中英双语 Demo' },
+      { en: '21 synthetic scenarios', zh: '21 个合成场景' },
+      { en: '61/63 on rescoring', zh: '同批输出复评 61/63' },
+      { en: 'In daily personal use', zh: '个人日常使用' },
     ],
     image: '/img/dayweave.jpg',
     imageWidth: 1920,
@@ -46,61 +86,21 @@ export const WORKS: Project[] = [
     id: 'grandma',
     kind: 'game',
     name: "Grandma's Wi-Fi Password",
-    tagline: { en: 'A conversational deduction game where the AI is the haystack', zh: '对话推理解谜游戏：AI 是草堆，密码是那根针' },
+    tagline: { en: 'Question Grandma, then check the room for clues. The model voices her memories while code controls the puzzle.', zh: '拜年蹭 WiFi 模拟器。问奶奶、找物证、解密码。模型负责措辞，程序控制谜题。' },
     blurb: {
       en: "Ask an LLM-powered Grandma about the old days, look around her 3D living room for proof, and work out the Wi-Fi password from her true but rambling memories. The model only phrases her replies; the facts and rules live in code.",
       zh: '向 LLM 驱动的奶奶打听往事，在她的 3D 客厅里找物证，从真实却绕弯的回忆中推出 Wi-Fi 密码。模型只负责措辞，事实和规则都在代码里。',
     },
     stats: [
-      { en: '0 password leaks in the eval', zh: '评测中 0 次泄露密码' },
-      { en: '68 iterations in a week', zh: '一周 68 轮迭代' },
-      { en: 'Live on desktop and phone', zh: '已上线，电脑手机可玩' },
+      { en: '3 difficulty levels', zh: '3 档难度' },
+      { en: 'No leaks in the test set', zh: '测试集内零泄露' },
+      { en: 'Mobile & desktop', zh: '手机与电脑可玩' },
     ],
     image: '/img/grandma.jpg',
     imageWidth: 1920,
     imageAlt: "Title screen of Grandma's Wi-Fi Password over Grandma's 3D living room",
     demo: 'https://grandmas-wifi-password.fly.dev',
     // No repo on purpose: the site links only the live game.
-  },
-  {
-    id: 'toutoule',
-    kind: 'project',
-    name: '投投乐 TouTouLe',
-    tagline: { en: 'AI tool that triages job postings with evidence', zh: '带原文证据的 AI 岗位筛选工具' },
-    blurb: {
-      en: 'Every extracted field quotes the posting, rules decide eligibility, and errors are measured where they cost an opportunity. A bilingual web app lets you tap any answer to see the sentence it came from.',
-      zh: '每个抽取字段都引用原文，资格由规则判断，并在出错代价最高的字段上实测错误率。中英双语网页应用里，点任意答案就能看到它出自原文哪句话。',
-    },
-    stats: [
-      { en: 'Critical hallucinations 20 → 8 of 249', zh: '关键字段幻觉 20 → 8 / 249' },
-      { en: '507 automated tests pass', zh: '507 项自动化测试通过' },
-      { en: 'Bilingual web app', zh: '中英双语网页应用' },
-    ],
-    image: '/img/toutoule.jpg',
-    imageWidth: 1920,
-    imageAlt: 'TouTouLe web app: choose a posting, then key facts stated, best résumé fit and rule flags, with the Decide panel on the right',
-    demo: 'https://animenzzz128.github.io/toutoule/',
-    repo: 'https://github.com/animenzzz128/toutoule',
-  },
-  {
-    id: 'compass',
-    kind: 'project',
-    name: '择校罗盘 Admit Compass',
-    tagline: { en: 'College search on federal data, where every AI figure cites its source', zh: '用联邦数据选校，AI 的每个数字都带出处' },
-    blurb: {
-      en: "A five-person team's US college search: federal data on 2,462 schools, one-sentence search, similar schools, shortlists and comparison. Ask AI answers only from retrieved records, and the server checks every citation and number.",
-      zh: '5 人团队做的美国本科选校工具：2,462 所学校的联邦数据，一句话搜索、相似学校、收藏对比。Ask AI 只用检索到的数据回答，服务器逐个核对引用和数字。',
-    },
-    stats: [
-      { en: 'Live-model eval 87% → 98%', zh: '真实模型评测 87% → 98%' },
-      { en: 'Server-checked citations', zh: '引用与数字由服务器核对' },
-      { en: 'Team of 5 · 3 sprints', zh: '5 人团队 · 3 个 Sprint' },
-    ],
-    image: '/img/compass.jpg',
-    imageWidth: 1920,
-    imageAlt: 'Admit Compass compare page: three schools drawn on one five-axis chart, with shortlist chips beside it',
-    demo: 'https://noble-shape-staging.onrender.com',
-    repo: 'https://github.com/animenzzz128/project-five-guys',
   },
   {
     id: 'gradplanner',
@@ -193,7 +193,7 @@ export const SECTIONS = {
 export const href = (p: Project) => `${SECTIONS[p.kind].path}/${p.id}`;
 /** The works the opening film hangs on its wall: the first four of the Projects wall (the film was built for four
  *  frames), so its caption "Four products, each one live" stays true. */
-export const FILM = ['dayweave', 'toutoule', 'gradplanner', 'room'].map((id) => WORKS.find((p) => p.id === id)!);
+export const FILM = ['compass', 'toutoule', 'dayweave', 'gradplanner'].map((id) => WORKS.find((p) => p.id === id)!);
 
 /** The 960px copy for phones and the home wall, the full-size file for large and high-density screens. */
 export const srcSet = (p: Project) => `${p.image.replace(/\.(\w+)$/, '-960.$1')} 960w, ${p.image} ${p.imageWidth}w`;

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jiaqi (Jacky) Yao</title>
-<meta name="description" content="Jiaqi (Jacky) Yao. Product, strategy and operations. Yale SOM MMS 2027.">
+<meta name="description" content="Jacky Yao · AI product management and operations · Yale SOM 2027. Explore Admit Compass, TouTouLe and TikTok Shop.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jiaqi (Jacky) Yao">
-<meta property="og:description" content="Jiaqi (Jacky) Yao. Product, strategy and operations. Yale SOM MMS 2027.">
+<meta property="og:description" content="Jacky Yao · AI product management and operations · Yale SOM 2027. Explore Admit Compass, TouTouLe and TikTok Shop.">
 <meta property="og:url" content="https://animenzzz128.github.io/">
 <meta property="og:image" content="https://animenzzz128.github.io/og/home.png">
 <meta property="og:image:width" content="1200">
@@ -21,6 +21,8 @@
   (function () {
     var l = null, h = location.hash.slice(1);
     try { l = localStorage.getItem('lang'); } catch (e) {}
+    var source = new URLSearchParams(location.search).get('utm_source');
+    if (source === 'pdf-zh' || source === 'pdf-en') l = source.slice(-2);
     if (h === 'zh' || h === 'en') l = h;
     if (!l) l = (navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
     document.documentElement.setAttribute('data-lang', l);

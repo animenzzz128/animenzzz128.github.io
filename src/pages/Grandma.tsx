@@ -74,7 +74,8 @@ export default function Grandma() {
             { en: 'Run an AI player agent through full visits to test long-conversation consistency, which the per-question eval doesn’t cover.', zh: '让一个 AI 玩家 Agent 跑完整局，检验长对话里的一致性；逐题评测覆盖不到这一点。' },
           ]} />
           <div className="links">
-            <a className="btn primary" href="https://grandmas-wifi-password.fly.dev" target="_blank" rel="noopener"><span className="en">Play in your browser</span><span className="zh">在浏览器里玩</span> ↗</a>
+            <span className="en"><a className="btn primary" href="https://grandmas-wifi-password.fly.dev/" target="_blank" rel="noopener">Play in your browser ↗</a></span>
+            <span className="zh"><a className="btn primary" href="https://grandmas-wifi-password.fly.dev/?lang=zh" target="_blank" rel="noopener">试玩《拜年蹭 WiFi 模拟器》 ↗</a></span>
           </div>
         </div>
       </article>

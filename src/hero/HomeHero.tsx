@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Explore from './Explore';
 import Menu, { MenuButton } from './Menu';
 import { Link } from 'react-router-dom';
-import { useLang } from '../lang';
+import { homeUrl, useLang } from '../lang';
 import T from '../components/T';
 import { event, track } from '../analytics';
 import meta from '../meta.json';
@@ -42,7 +42,7 @@ function useHeadFollow(video: React.RefObject<HTMLVideoElement>, frame: React.Re
       target = Math.min(1, Math.max(0, (side + 22) / 44)) * v.duration;
       last = performance.now();
     };
-    // iOS asks for permission, and only from a tap; the first tap anywhere on the hero asks once.
+    // iOS asks for permission, and only from a tap; the first tap on the helmet control asks once.
     type DOE = typeof DeviceOrientationEvent & { requestPermission?: () => Promise<string> };
     const DO = (window as Window & { DeviceOrientationEvent?: DOE }).DeviceOrientationEvent;
     let asked = false;
@@ -53,7 +53,7 @@ function useHeadFollow(video: React.RefObject<HTMLVideoElement>, frame: React.Re
     // Listen from the start: Android sends events without asking, and iOS starts sending them once allowed.
     if (matchMedia('(pointer: coarse)').matches && DO) {
       window.addEventListener('deviceorientation', tilt);
-      if (typeof DO.requestPermission === 'function') f.closest('.hero-stage')?.addEventListener('touchend', ask, { passive: true });
+      if (typeof DO.requestPermission === 'function') f.querySelector('.h-push')?.addEventListener('touchend', ask, { passive: true });
     }
     const tick = (now: number) => {
       const d = v.duration;
@@ -70,7 +70,7 @@ function useHeadFollow(video: React.RefObject<HTMLVideoElement>, frame: React.Re
     return () => {
       gone = true; cancelAnimationFrame(raf);
       window.removeEventListener('pointermove', move); v.removeEventListener('seeked', onSeeked);
-      window.removeEventListener('deviceorientation', tilt); f.closest('.hero-stage')?.removeEventListener('touchend', ask);
+      window.removeEventListener('deviceorientation', tilt); f.querySelector('.h-push')?.removeEventListener('touchend', ask);
       if (url) URL.revokeObjectURL(url);
     };
   }, [video, frame]);
@@ -110,9 +110,9 @@ function useEntrance(root: React.RefObject<HTMLDivElement>) {
     const add = (els: HTMLElement[], k: Keyframe[], delay: number, duration: number, easing = ease) =>
       els.forEach((el) => anims.push(el.animate(k, { delay, duration, easing, fill: 'backwards' })));
     add(q('.h-logo'), [{ opacity: 0, transform: 'translateY(-24px)' }, { opacity: 1, transform: 'none' }], 0, 600);
-    add(q('.h-eyebrow'), [{ opacity: 0, letterSpacing: '.9em' }, { opacity: 1, letterSpacing: '.46em' }], 250, 900);
-    add(q('.h-title'), [{ opacity: 0, transform: 'translateY(40px)', filter: 'blur(14px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], 450, 900);
-    add(q('.h-sub, .h-cap'), [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], 950, 600);
+    add(q('.h-eyebrow'), [{ opacity: 0, letterSpacing: '.9em' }, { opacity: 1, letterSpacing: '.46em' }], 80, 600);
+    add(q('.h-title'), [{ opacity: 0, transform: 'translateY(40px)', filter: 'blur(14px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], 160, 680);
+    add(q('.h-sub, .h-bio, .h-about, .h-actions'), [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], 440, 500);
     add(q('.h-push'), [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1.08)', offset: 0.7 }, { opacity: 1, transform: 'scale(1)' }], 1300, 500);
     return () => anims.forEach((a) => a.cancel());
   }, [root]);
@@ -120,6 +120,7 @@ function useEntrance(root: React.RefObject<HTMLDivElement>) {
 
 export default function HomeHero() {
   const [lang, setLang] = useLang();
+  const ops = homeUrl !== '/';
   const [helmet, setHelmet] = useState(false);
   const [menu, setMenu] = useState(false);
   const closeMenu = useCallback(() => setMenu(false), []);
@@ -137,7 +138,9 @@ export default function HomeHero() {
 
   useEffect(() => {
     document.documentElement.classList.add('hero-on');
-    window.scrollTo(0, 0);
+    const anchor = location.hash.startsWith('#x-') && document.getElementById(location.hash.slice(1));
+    if (anchor) anchor.scrollIntoView({ behavior: 'instant' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
     document.title = (meta as Record<string, { title: string }>)['/'].title;
     track({ path: '/', title: document.title });
     return () => document.documentElement.classList.remove('hero-on');
@@ -216,38 +219,47 @@ export default function HomeHero() {
         {/* An invisible hit area over the red button printed on the suit, so the press is the rendered button's own. */}
         <button ref={push} type="button" className={`h-push${helmet ? ' lit' : ''}`} aria-pressed={helmet} onClick={toggleHelmet}
           aria-label={lang === 'zh' ? '按下按钮：戴上或摘下头盔' : 'Push the button: helmet on or off'}>
-          <span className="h-push-tip" aria-hidden="true">PUSH ME</span>
+          <span className="h-push-tip" aria-hidden="true"><T en={helmet ? 'Helmet off' : 'Helmet on'} zh={helmet ? '摘下头盔' : '戴上头盔'} /></span>
         </button>
         </div>
       </div>
 
       <header className="h-head-bar">
-        <Link to="/" className="h-logo" aria-label="Jacky Yao, home"><span className="h-disc" aria-hidden="true" /><span>Jacky Yao</span></Link>
+        <Link to={homeUrl} className="h-logo" aria-label="Jacky Yao, home"><span className="h-disc" aria-hidden="true" /><span>Jacky Yao</span></Link>
+        <nav className="h-nav" aria-label={lang === 'zh' ? '主导航' : 'Main'}>
+          <a href="#x-projects"><T en="Work" zh="精选案例" /></a>
+          <a href="#x-xp"><T en="Experience" zh="经历" /></a>
+          <Link to="/notes"><T en="Notes" zh="笔记" /></Link>
+          <a href="#x-contact"><T en="Contact" zh="联系我" /></a>
+          <button type="button" onClick={() => { const l = lang === 'zh' ? 'en' : 'zh'; setLang(l); event('lang/' + l); }}>{lang === 'zh' ? 'EN' : '中文'}</button>
+        </nav>
         <MenuButton open={menu} onClick={openMenu} className="on-hero" />
       </header>
 
       <div className="h-copy">
-        <div className="h-eyebrow">HI, I’M</div>
+        <div className="h-eyebrow"><T en="JIAQI YAO" zh="姚嘉骐" /></div>
         <h1 className="h-title">JACKY</h1>
-        <p className="h-sub"><T en="Strategy and analytics background, now building AI products" zh="战略与数据分析出身，现在做 AI 产品" /></p>
+        <p className="h-sub">{ops ? <T en="AI Product Operations" zh="AI 产品运营" /> : <T en="AI Product Management" zh="AI 产品经理" />}</p>
+        <p className="h-bio"><T en="Yale SOM ’27 · Seeking full-time roles" zh="耶鲁管理学院 2027 届 · 寻找全职机会" /></p>
+        <p className="h-about">{ops
+          ? <T en="I worked on campaigns across six markets at TikTok Shop. Now I evaluate which AI errors affect user decisions." zh="曾参与 TikTok Shop 东南亚六国活动运营。现在做 AI 产品评测，找出哪些错误最影响用户决策。" />
+          : <T en="From strategy operations at TikTok Shop to building AI tools that help people compare colleges and check job eligibility." zh="曾在 TikTok Shop 做战略运营。现在做 AI 工具，帮人选学校、核对求职资格，让每个判断都有据可查。" />}</p>
+        <div className="h-actions">
+          <button type="button" onClick={enter}><T en="Selected work" zh="精选案例" /> ↓</button>
+          <a href={lang === 'zh' ? '/resume/Jiaqi_Yao_Resume_CN.pdf' : '/resume/Jiaqi_Yao_Resume_EN.pdf'} target="_blank" rel="noopener"><T en="Résumé" zh="中文简历" /> ↗</a>
+          <a className="h-mail" href={`mailto:${EMAIL}`}><T en="Email me" zh="联系我" /> ↗</a>
+        </div>
       </div>
-
-      <div className="h-cap left">Yale SOM · MMS ’27</div>
-      <a className="h-cap right" href={`mailto:${EMAIL}`} onClick={() => event('contact/mailto@hero')}>{EMAIL}</a>
 
       <button type="button" className="h-enter" onClick={enter} aria-label={lang === 'zh' ? '进入网站' : 'Enter the site'}>
         <span className="h-enter-label"><T en="Scroll to enter" zh="向下滚动进入" /></span>
         <span className="h-enter-arrow" aria-hidden="true"><i /></span>
       </button>
-      <div className="h-swipe" aria-hidden="true">
-        <span className="h-swipe-dot" />
-        <span><T en="Swipe to enter" zh="左右滑动进入" /></span>
-      </div>
 
       <div className="h-dot" ref={dot} aria-hidden="true" />
       <div className="h-ring" ref={ring} aria-hidden="true" />
     </div>
-    <Explore lang={lang} setLang={setLang} onMenu={openMenu} menuOpen={menu} />
+    <Explore ops={ops} lang={lang} setLang={setLang} onMenu={openMenu} menuOpen={menu} />
     <Menu open={menu} onClose={closeMenu} lang={lang} setLang={setLang} />
     </>
   );
