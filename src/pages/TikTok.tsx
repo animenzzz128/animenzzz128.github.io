@@ -15,7 +15,7 @@ export default function TikTok() {
         <div className="case-body">
           <div>
             <h1><T en="Was campaign setup worth automating?" zh="人工配置资源包，值得做自动化吗？" /></h1>
-            <p className="case-sub"><T en="At TikTok Shop, manual setup limited how widely the team could roll out Monetized Business Packages (MBP) in Southeast Asia. I worked on the business case for investing in automation." zh="在 TikTok Shop 东南亚业务里，商业化资源包（MBP）有一个环节需要人工配置，限制了推广规模。我负责测算收益，帮助团队判断是否值得投入数据科学和工程资源。" /></p>
+            <p className="case-sub"><T en="At TikTok Shop, manual setup limited how widely the team could roll out Marketing Benefits Packages (MBP) in Southeast Asia. I worked on the business case for investing in automation." zh="在 TikTok Shop 东南亚业务里，商业化资源包（MBP）有一个环节需要人工配置，限制了推广规模。我负责测算收益，帮助团队判断是否值得投入数据科学和工程资源。" /></p>
           </div>
           <section className="brief">
             <div className="eyebrow"><T en="01 · Investment decision" zh="01 · 评估投入" /></div>

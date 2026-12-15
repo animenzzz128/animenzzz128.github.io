@@ -246,7 +246,7 @@ export default function HomeHero() {
           : <T en="From strategy operations at TikTok Shop to building AI tools that help people compare colleges and check job eligibility." zh="曾在 TikTok Shop 做战略运营。现在做 AI 工具，帮人选学校、核对求职资格，让每个判断都有据可查。" />}</p>
         <div className="h-actions">
           <button type="button" onClick={enter}><T en="Selected work" zh="精选案例" /> ↓</button>
-          <a href={lang === 'zh' ? '/resume/Jiaqi_Yao_Resume_CN.pdf' : '/resume/Jiaqi_Yao_Resume_EN.pdf'} target="_blank" rel="noopener"><T en="Résumé" zh="中文简历" /> ↗</a>
+          <a href={lang === 'zh' ? '/resume/Jiaqi_Yao_Resume_CN.pdf?v=2.0' : '/resume/Jiaqi_Yao_Resume_EN.pdf?v=2.0'} target="_blank" rel="noopener"><T en="Résumé" zh="中文简历" /> ↗</a>
           <a className="h-mail" href={`mailto:${EMAIL}`}><T en="Email me" zh="联系我" /> ↗</a>
         </div>
       </div>
