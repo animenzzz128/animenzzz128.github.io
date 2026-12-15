@@ -35,7 +35,6 @@ export default function TikTok() {
           </div>
         </div>
       </article>
-      <p className="caption"><T en="Drafted by Codex under Jacky Yao’s direction." zh="本页由 Codex 按姚嘉骐的指导起草。" /></p>
       <ReadEnd name="tiktok" />
     </div>
   );
