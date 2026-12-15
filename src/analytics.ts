@@ -89,11 +89,12 @@ export function initAnalytics() {
   s.onerror = cleanAddress;
   document.head.appendChild(s);
 
+  // Capture the source page before React Router changes location during bubbling.
   document.addEventListener('click', (e) => {
     const a = (e.target as Element).closest?.('a[href]') as HTMLAnchorElement | null;
     const name = a && linkEvent(a);
     if (name) event(name);
-  });
+  }, { capture: true });
 }
 
 export function track(v: Parameters<GC['count']>[0]) {
