@@ -68,7 +68,7 @@ export default function Experience() {
         </div>
       </section>
       <EducationSection />
-      <p className="links more"><span className="en"><a href="/resume/Jiaqi_Yao_Resume_EN.pdf?v=2.0" target="_blank" rel="noopener">Download résumé (PDF) ↗</a> · <a href="/resume/Jiaqi_Yao_Resume_CN.pdf?v=2.0" target="_blank" rel="noopener">中文简历 ↗</a></span><span className="zh"><a href="/resume/Jiaqi_Yao_Resume_CN.pdf?v=2.0" target="_blank" rel="noopener">下载中文简历 (PDF) ↗</a> · <a href="/resume/Jiaqi_Yao_Resume_EN.pdf?v=2.0" target="_blank" rel="noopener">English résumé ↗</a></span></p>
+      <p className="links more"><span className="en"><a href="/resume/Jiaqi_Yao_Resume_EN.pdf?v=2.0.1" target="_blank" rel="noopener">Download résumé (PDF) ↗</a> · <a href="/resume/Jiaqi_Yao_Resume_CN.pdf?v=2.0.1" target="_blank" rel="noopener">中文简历 ↗</a></span><span className="zh"><a href="/resume/Jiaqi_Yao_Resume_CN.pdf?v=2.0.1" target="_blank" rel="noopener">下载中文简历 (PDF) ↗</a> · <a href="/resume/Jiaqi_Yao_Resume_EN.pdf?v=2.0.1" target="_blank" rel="noopener">English résumé ↗</a></span></p>
     </div>
   );
 }
