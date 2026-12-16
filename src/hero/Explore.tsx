@@ -167,8 +167,8 @@ export default function Explore({ ops, lang, setLang, onMenu, menuOpen }: { ops:
         <div className="x-more" data-rise>
           <Link className="x-btn" to="/experience"><T en="Full experience & skills" zh="完整经历与技能" /> →</Link>
           <Link className="x-btn" to="/about"><T en="About me" zh="关于我" /> →</Link>
-          <span className="en"><a className="x-btn glow" href="/resume/Jiaqi_Yao_Resume_EN.pdf?v=2.0" target="_blank" rel="noopener">Résumé (PDF) ↗</a></span>
-          <span className="zh"><a className="x-btn glow" href="/resume/Jiaqi_Yao_Resume_CN.pdf?v=2.0" target="_blank" rel="noopener">简历 PDF ↗</a></span>
+          <span className="en"><a className="x-btn glow" href="/resume/Jiaqi_Yao_Resume_EN.pdf?v=2.0.1" target="_blank" rel="noopener">Résumé (PDF) ↗</a></span>
+          <span className="zh"><a className="x-btn glow" href="/resume/Jiaqi_Yao_Resume_CN.pdf?v=2.0.1" target="_blank" rel="noopener">简历 PDF ↗</a></span>
         </div>
       </section>
 
